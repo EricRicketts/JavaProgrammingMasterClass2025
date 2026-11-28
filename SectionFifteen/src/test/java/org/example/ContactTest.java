@@ -278,4 +278,25 @@ public class ContactTest {
             assertEquals(expected, contact.toString());
         }
     }
+
+    @Nested
+    @DisplayName("test merged contact")
+    class TestMergedContact {
+
+        @Test
+        public void testMergeContactsWithDifferentFirstNames() {
+            assertEquals("Eric", contact.getFirstName());
+            Contact expectedContact = new Contact(
+                "James",
+                "Vernon",
+                "Ricketts",
+                "eric_ricketts@icloud.com",
+                "9194495529"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("James", contact.getFirstName());
+        }
+    }
 }
