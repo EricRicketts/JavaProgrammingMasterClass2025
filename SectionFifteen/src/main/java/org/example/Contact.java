@@ -1,39 +1,19 @@
 package org.example;
 
-import java.math.BigInteger;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 
 public class Contact {
 
     private String firstName, middleName, lastName;
-    String email, firstPhoneNumber, secondPhoneNumber;
+    String email, phoneNumber;
 
-    public Contact(String firstName, String middleName, String lastName, String email, BigInteger phoneNumber) {
+    public Contact(String firstName, String middleName, String lastName, String email, String phoneNumber) {
         this.firstName = verifyName(firstName);
-        this.middleName = middleName.isBlank()? "" : verifyName(middleName);
+        this.setMiddleName(middleName);
         this.lastName = verifyName(lastName);
         this.email = verifyEmail(email);
         String verifiedPhoneNumber = verifyPhoneNumber(phoneNumber);
-        this.firstPhoneNumber = transformPhoneNumber(verifiedPhoneNumber);
-        this.secondPhoneNumber = "";
-    }
-
-    public Contact(String firstName, String middleName, String lastName, BigInteger phoneNumber) {
-        this(
-            firstName,
-            middleName,
-            lastName,
-            firstName.toLowerCase()
-                .concat("_")
-                .concat(lastName.toLowerCase()
-                .concat("@example.org")),
-            phoneNumber);
-    }
-
-    public Contact(String firstName, String middleName, String lastName, String email) {
-        this(firstName, middleName, lastName, email, BigInteger.valueOf(2125550123L));
+        this.phoneNumber = transformPhoneNumber(verifiedPhoneNumber);
     }
 
     public Contact(String firstName, String middleName, String lastName) {
@@ -45,7 +25,11 @@ public class Contact {
                 .concat("_")
                 .concat(lastName.toLowerCase()
                 .concat("@example.org")),
-            BigInteger.valueOf(2125550123L));
+            "2125550123");
+    }
+
+    public Contact() {
+        this("Joe", "Wright", "Black", "joe_black@eample.org","2125550123");
     }
 
     public String getFirstName() {
@@ -72,26 +56,87 @@ public class Contact {
         return email;
     }
 
-    public String getFirstPhoneNumber() {
-        return firstPhoneNumber;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public String getSecondPhoneNumber() {
-        return secondPhoneNumber;
+    public void setPhoneNumber(String newPhoneNumber) {
+        String verifiedPhoneNumber = verifyPhoneNumber(newPhoneNumber);
+        this.phoneNumber = transformPhoneNumber(verifiedPhoneNumber);
     }
 
-    public void setFirstPhoneNumber(BigInteger newFirstPhoneNumber) {
-        String verifiedPhoneNumber = verifyPhoneNumber(newFirstPhoneNumber);
-        this.firstPhoneNumber = transformPhoneNumber(verifiedPhoneNumber);
+    public void setEmail(String newEmail) {
+        this.email = verifyEmail(newEmail);
     }
 
-    public void setSecondPhoneNumber(BigInteger newSecondPhoneNumber) {
-        String verifiedPhoneNumber = verifyPhoneNumber(newSecondPhoneNumber);
-        this.secondPhoneNumber = transformPhoneNumber(verifiedPhoneNumber);
+    public void setFirstName(String newFirstName) {
+        this.firstName = verifyName(newFirstName);
     }
 
-    public void mergeContactData(Contact contact) {
+    public void setMiddleName(String newMiddleName) {
+        this.middleName = newMiddleName.isBlank()? "" : verifyName(newMiddleName);
+    }
 
+    public void setLastName(String newLastName) {
+        this.lastName = verifyName(newLastName);
+    }
+
+    public void setFullName(String newFullName) {
+        String[] partsOfName = newFullName.split("\\s+");
+        if (partsOfName.length == 3) {
+            this.setFirstName(partsOfName[0]);
+            this.setMiddleName(partsOfName[1]);
+            this.setLastName(partsOfName[2]);
+        } else {
+            this.setFirstName(partsOfName[0]);
+            this.setMiddleName("");
+            this.setLastName(partsOfName[1]);
+        }
+    }
+
+    public Contact mergeContactData(Contact contact) {
+        Contact mergedContact = new Contact();
+        // Essential Data for Current Contact
+        String currentPhoneNumber = this.getPhoneNumber();
+        String currentEmail = this.getEmail();
+        String currentFullName = this.getFullName();
+
+        // Essential Datta for Incoming Contact
+        String contactPhoneNumber = contact.getPhoneNumber();
+        String contactEmail = contact.getEmail();
+        String contactFullName = contact.getFullName();
+
+        if (!currentFullName.equals(contactFullName)) {
+            this.setFullName(contactFullName);
+            mergedContact.setFullName(contactFullName);
+        } else if (!currentEmail.equals(contactEmail)) {
+            this.setEmail(contactEmail);
+            mergedContact.setEmail(contactEmail);
+        } else if (!currentPhoneNumber.equals(contactPhoneNumber)){
+            this.setPhoneNumber(contactPhoneNumber);
+            mergedContact.setPhoneNumber(contactPhoneNumber);
+        }
+
+        return mergedContact;
+    }
+
+    public static Contact withEmail(
+        String firstName,
+        String middleName,
+        String lastName,
+        String email) {
+
+        return new Contact(firstName, middleName, lastName, email, "2125550123");
+    }
+    public static Contact withPhone(
+        String firstName,
+        String middleName,
+        String lastName,
+        String phoneNumber) {
+
+        String email = firstName.toLowerCase() + "_" + lastName.toLowerCase() + "@example.org";
+
+        return new Contact(firstName, middleName, lastName, email, phoneNumber);
     }
 
     @Override
@@ -103,12 +148,12 @@ public class Contact {
         Contact contact = (Contact) object;
         return this.getFullName().equals(contact.getFullName()) &&
             Objects.equals(this.getEmail(), contact.getEmail()) &&
-            Objects.equals(this.getFirstPhoneNumber(), contact.getFirstPhoneNumber());
+            Objects.equals(this.getPhoneNumber(), contact.getPhoneNumber());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.getFullName(), this.getEmail(), this.getFirstPhoneNumber());
+        return Objects.hash(this.getFullName(), this.getEmail(), this.getPhoneNumber());
     }
 
     @Override
@@ -118,11 +163,12 @@ public class Contact {
             .concat("; Email: ")
             .concat(this.getEmail())
             .concat("; Phone Number: ")
-            .concat(this.getFirstPhoneNumber())
+            .concat(this.getPhoneNumber())
             .concat("\n");
     }
 
     private String verifyEmail(String email) {
+        // Replace any spaces in the email with underscores.
         if (email.isBlank()) return "";
         boolean isValidEmail = NameEmailAndPhoneValidator.isValidEmail(email);
         if (!isValidEmail) {
@@ -139,13 +185,17 @@ public class Contact {
         return name;
     }
 
-    private String verifyPhoneNumber(BigInteger phoneNumber) {
-        String phoneNumberString = String.valueOf(phoneNumber);
-        boolean isValidPhoneNumber = NameEmailAndPhoneValidator.isValidUSPhoneNumber(phoneNumberString);
+    private String verifyPhoneNumber(String phoneNumber) {
+        if (!isAllDigits(phoneNumber)) {
+            throw new IllegalArgumentException("Phone number must be all digits");
+        }
+        boolean isValidPhoneNumber =
+            NameEmailAndPhoneValidator
+                .isValidUSPhoneNumber(phoneNumber);
         if (!isValidPhoneNumber) {
             throw new IllegalArgumentException("Invalid phone number format");
         }
-        return phoneNumberString;
+        return phoneNumber;
     }
 
     private String transformPhoneNumber(String phoneNumber) {
@@ -155,5 +205,11 @@ public class Contact {
         String lineNumber = phoneNumber.substring(6);
 
         return areaCode.concat(exchangeCode).concat(lineNumber);
+    }
+
+    private boolean isAllDigits(String phoneNumber) {
+        return Objects.nonNull(phoneNumber) &&
+            !phoneNumber.isEmpty() &&
+            phoneNumber.chars().allMatch(Character::isDigit);
     }
 }

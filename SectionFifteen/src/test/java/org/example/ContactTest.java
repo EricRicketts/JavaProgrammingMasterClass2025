@@ -5,8 +5,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigInteger;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ContactTest {
@@ -20,7 +18,7 @@ public class ContactTest {
             "Vernon",
             "Ricketts",
             "eric_ricketts@icloud.com",
-            BigInteger.valueOf(9194495529L)
+            "9194495529"
         );
     }
 
@@ -71,8 +69,8 @@ public class ContactTest {
         @Test
         public void testPhoneGetter() {
             String phones = "";
-            if (!contact.getFirstPhoneNumber().isEmpty()) {
-                phones = contact.getFirstPhoneNumber();
+            if (!contact.getPhoneNumber().isEmpty()) {
+                phones = contact.getPhoneNumber();
             }
             assertEquals("(919) 449-5529", phones);
 
@@ -88,7 +86,7 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () -> new Contact(
                     "", "Vernon", "Ricketts",
-                    "eric_ricketts@icloud.com", BigInteger.valueOf(9194495529L)
+                    "eric_ricketts@icloud.com", "9194495529"
                 ));
 
             assertEquals("Invalid name format", exception.getMessage());
@@ -99,10 +97,10 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 NullPointerException.class, () -> new Contact(
                     "Eric", null, "Ricketts",
-                    "eric_ricketts@icloud.com", BigInteger.valueOf(9194495529L)
+                    "eric_ricketts@icloud.com", "9194495529"
                 ));
 
-            assertEquals("Cannot invoke \"String.isBlank()\" because \"middleName\" is null", exception.getMessage());
+            assertEquals("Cannot invoke \"String.isBlank()\" because \"newMiddleName\" is null", exception.getMessage());
         }
 
         @Test
@@ -110,7 +108,7 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () -> new Contact(
                     "Eric", "Vernon", "E@#Name",
-                    "eric_ricketts@icloud.com", BigInteger.valueOf(9194495529L)
+                    "eric_ricketts@icloud.com", "9194495529"
                 ));
 
             assertEquals("Invalid name format", exception.getMessage());
@@ -121,7 +119,7 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () -> new Contact(
                     "Eric", "Vernon", "E1Name",
-                    "eric_ricketts@icloud.com", BigInteger.valueOf(9194495529L)
+                    "eric_ricketts@icloud.com", "9194495529"
                 ));
 
             assertEquals("Invalid name format", exception.getMessage());
@@ -132,7 +130,7 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () -> new Contact(
                     "Eric", "Vernon", "Ricketts",
-                    "eric ricketts@icloud.com", BigInteger.valueOf(9194495529L)
+                    "eric ricketts@icloud.com", "9194495529"
                 ));
 
             assertEquals("Invalid email format", exception.getMessage());
@@ -143,7 +141,7 @@ public class ContactTest {
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () -> new Contact(
                     "Eric", "Vernon", "Ricketts",
-                    "eric_ricketts@icloud.com", BigInteger.valueOf(919495529L)
+                    "eric_ricketts@icloud.com", "919495529"
                 ));
 
             assertEquals("Invalid phone number format", exception.getMessage());
@@ -151,27 +149,19 @@ public class ContactTest {
 
         @Test
         public void testVerifyContactFirstPhoneSetter() {
-            assertEquals("(919) 449-5529", contact.getFirstPhoneNumber());
-            contact.setFirstPhoneNumber(BigInteger.valueOf(9194495456L));
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
+            contact.setPhoneNumber("9194495456");
 
-            assertEquals("(919) 449-5456", contact.getFirstPhoneNumber());
-        }
-
-        @Test
-        public void testVerifyContactSecondPhoneSetter() {
-            assertEquals("", contact.getSecondPhoneNumber());
-            contact.setSecondPhoneNumber(BigInteger.valueOf(7034510235L));
-
-            assertEquals("(703) 451-0235", contact.getSecondPhoneNumber());
+            assertEquals("(919) 449-5456", contact.getPhoneNumber());
         }
 
         @Test
         public void verifyPhoneSettersDoNotAllowInvalidPhoneNumbers() {
-            assertEquals("(919) 449-5529", contact.getFirstPhoneNumber());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
 
             Exception exception = assertThrowsExactly(
                 IllegalArgumentException.class, () ->
-                contact.setFirstPhoneNumber(BigInteger.valueOf(50433112345L))
+                contact.setPhoneNumber("50433112345")
             );
 
             assertEquals("Invalid phone number format", exception.getMessage());
@@ -189,7 +179,7 @@ public class ContactTest {
                 "Vernon",
                 "Ricketts",
                 "eric_ricketts@icloud.com",
-                BigInteger.valueOf(9194495529L)
+                "9194495529"
             );
 
             assertEquals(contact, secondContact);
@@ -202,7 +192,7 @@ public class ContactTest {
                 "Bruce",
                 "Ricketts",
                 "eric_ricketts@icloud.com",
-                BigInteger.valueOf(9194495529L)
+                "9194495529"
             );
 
             assertNotEquals(contact, secondContact);
@@ -215,7 +205,7 @@ public class ContactTest {
                 "Vernon",
                 "Ricketts",
                 "eric_ricketts@example.org",
-                BigInteger.valueOf(9194495529L)
+                "9194495529"
             );
 
             assertNotEquals(contact, secondContact);
@@ -228,7 +218,7 @@ public class ContactTest {
                 "Vernon",
                 "Ricketts",
                 "eric_ricketts@icloud.com",
-                BigInteger.valueOf(9194495429L)
+                "9194495429"
             );
 
             assertNotEquals(contact, secondContact);
@@ -241,20 +231,20 @@ public class ContactTest {
 
         @Test
         public void testFourArgumentConstructorNameAndPhoneNumber() {
-            contact = new Contact(
+            contact = Contact.withPhone(
                 "Eric",
                 "Vernon",
                 "Ricketts",
-                BigInteger.valueOf(9194495529L));
+                "9194495529");
 
             assertEquals("Eric Vernon Ricketts", contact.getFullName());
-            assertEquals("(919) 449-5529", contact.getFirstPhoneNumber());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
             assertEquals("eric_ricketts@example.org", contact.getEmail());
         }
 
         @Test
         public void testFourArgumentConstructorNameAndEmail() {
-            contact = new Contact(
+            contact = Contact.withEmail(
                 "Eric",
                 "Vernon",
                 "Ricketts",
@@ -262,7 +252,7 @@ public class ContactTest {
             );
 
             assertEquals("Eric Vernon Ricketts", contact.getFullName());
-            assertEquals("(212) 555-0123", contact.getFirstPhoneNumber());
+            assertEquals("(212) 555-0123", contact.getPhoneNumber());
             assertEquals("eric_ricketts@icloud.com", contact.getEmail());
         }
 
@@ -271,7 +261,7 @@ public class ContactTest {
             contact = new Contact("James", "Bruce", "Ricketts");
 
             assertEquals("James Bruce Ricketts", contact.getFullName());
-            assertEquals("(212) 555-0123", contact.getFirstPhoneNumber());
+            assertEquals("(212) 555-0123", contact.getPhoneNumber());
             assertEquals("james_ricketts@example.org", contact.getEmail());
         }
     }
