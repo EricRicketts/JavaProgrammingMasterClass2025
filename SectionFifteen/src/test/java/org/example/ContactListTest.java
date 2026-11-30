@@ -4,7 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -13,6 +12,52 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ContactListTest {
+
+    private Set<Contact> createSetFromEmailAddresses(String emailData) {
+        Set<Contact> contactSetGeneratedByEmailAddresses = new HashSet<>();
+        String[] contactsAndEmails = emailData.split("\\n");
+        for (String contactAndEmail : contactsAndEmails) {
+            String[] dataForContactAndEmail = contactAndEmail.split(",");
+            String contactName = dataForContactAndEmail[0].trim();
+            String contactEmail = dataForContactAndEmail[1].trim();
+
+            String[] firstAndLastNames = contactName.split("\\s+", 2);
+            String firstName = firstAndLastNames[0];
+            String lastName = firstAndLastNames[1];
+
+            Contact createdContactFromEmail = Contact.withEmail(
+                firstName,
+                "",
+                lastName,
+                contactEmail
+            );
+            contactSetGeneratedByEmailAddresses.add(createdContactFromEmail);
+        }
+        return contactSetGeneratedByEmailAddresses;
+    }
+
+    private Set<Contact> createSetFromPhoneNumbers(String phoneData) {
+        Set<Contact> contactSetGeneratedByPhoneNumbers = new HashSet<>();
+        String[] contactsAndPhoneNumbers = phoneData.split("\\n");
+        for (String contactAndPhoneNumber : contactsAndPhoneNumbers) {
+            String[] dataForContactAndPhoneNumber = contactAndPhoneNumber.split(",");
+            String contactName = dataForContactAndPhoneNumber[0].trim();
+            String contactPhoneNumber = dataForContactAndPhoneNumber[1].trim();
+
+            String[] firstAndLastNames = contactName.split("\\s+", 2);
+            String firstName = firstAndLastNames[0];
+            String lastName = firstAndLastNames[1];
+
+            Contact createdContactFromPhoneNumber = Contact.withPhone(
+                firstName,
+                "",
+                lastName,
+                contactPhoneNumber
+            );
+            contactSetGeneratedByPhoneNumbers.add(createdContactFromPhoneNumber);
+        }
+        return contactSetGeneratedByPhoneNumbers;
+    }
 
     private final String PHONE_DATA_FIRST = """
         Charlie Brown, 3334445555
@@ -137,25 +182,8 @@ public class ContactListTest {
 
         @Test
         public void testSetCreationWithPhoneNumbers() {
-            Set<Contact> contactSetGeneratedByPhoneNumbers = new HashSet<>();
-            String[] contactsAndPhoneNumbers = PHONE_DATA_FIRST.split("\\n");
-            for (String contactAndPhoneNumber : contactsAndPhoneNumbers) {
-                String[] dataForContactAndPhoneNumber = contactAndPhoneNumber.split(",");
-                String contactName = dataForContactAndPhoneNumber[0].trim();
-                String contactPhoneNumber = dataForContactAndPhoneNumber[1].trim();
-
-                String[] firstAndLastNames = contactName.split("\\s+", 2);
-                String firstName = firstAndLastNames[0];
-                String lastName = firstAndLastNames[1];
-
-                Contact createdContactFromPhoneNumber = Contact.withPhone(
-                    firstName,
-                    "",
-                    lastName,
-                    contactPhoneNumber
-                );
-                contactSetGeneratedByPhoneNumbers.add(createdContactFromPhoneNumber);
-            }
+            Set<Contact> contactSetGeneratedByPhoneNumbers =
+                createSetFromPhoneNumbers(PHONE_DATA_FIRST);
 
             assertEquals(8, contactSetGeneratedByPhoneNumbers.size());
             assertEquals(expectedContactsFromPhone, contactSetGeneratedByPhoneNumbers);
@@ -169,26 +197,9 @@ public class ContactListTest {
         private List<Contact> resultantContactListFromEmailData = new ArrayList<>();
 
         @Test
-        public void testSetCreationWithPhoneNumbers() {
-            Set<Contact> contactSetGeneratedByEmailAddresses = new HashSet<>();
-            String[] contactsAndEmails = EMAIL_DATA_FIRST.split("\\n");
-            for (String contactAndEmail : contactsAndEmails) {
-                String[] dataForContactAndEmail = contactAndEmail.split(",");
-                String contactName = dataForContactAndEmail[0].trim();
-                String contactEmail = dataForContactAndEmail[1].trim();
-
-                String[] firstAndLastNames = contactName.split("\\s+", 2);
-                String firstName = firstAndLastNames[0];
-                String lastName = firstAndLastNames[1];
-
-                Contact createdContactFromEmail = Contact.withEmail(
-                    firstName,
-                    "",
-                    lastName,
-                    contactEmail
-                );
-                contactSetGeneratedByEmailAddresses.add(createdContactFromEmail);
-            }
+        public void testSetCreationWithEmailAddresses() {
+            Set<Contact> contactSetGeneratedByEmailAddresses =
+                createSetFromEmailAddresses(EMAIL_DATA_FIRST);
 
             assertEquals(6, contactSetGeneratedByEmailAddresses.size());
             assertEquals(expectedContactsFromEmail, contactSetGeneratedByEmailAddresses);
