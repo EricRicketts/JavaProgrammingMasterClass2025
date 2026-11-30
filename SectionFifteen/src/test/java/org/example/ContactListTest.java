@@ -244,4 +244,43 @@ public class ContactListTest {
             assertEquals(7, contactSetGeneratedByEmailAddresses.size());
         }
     }
+
+    @Nested
+    @DisplayName("Remove a contact to a set of contacts")
+    class TestRemoveContactToASetOfContacts {
+
+        @Test
+        public void removeContactToASetOfContactWithPhoneNumbers() {
+            Set<Contact> contactSetGeneratedByPhoneNumbers =
+                createSetFromPhoneNumbers(PHONE_DATA_FIRST);
+
+            assertEquals(8, contactSetGeneratedByPhoneNumbers.size());
+            Contact newContact = Contact.withPhone(
+                "Minnie",
+                "",
+                "Mouse",
+                "4567805666"
+            );
+
+            contactSetGeneratedByPhoneNumbers.remove(newContact);
+            assertEquals(7, contactSetGeneratedByPhoneNumbers.size());
+        }
+
+        @Test
+        public void removeContactToASetOfContactEmailAddresses() {
+            Set<Contact> contactSetGeneratedByEmailAddresses =
+                createSetFromEmailAddresses(EMAIL_DATA_FIRST);
+
+            assertEquals(6, contactSetGeneratedByEmailAddresses.size());
+            Contact newContact = Contact.withEmail(
+                "Daffy",
+                "",
+                "Duck",
+                "daffy@google.com"
+            );
+
+            contactSetGeneratedByEmailAddresses.remove(newContact);
+            assertEquals(5, contactSetGeneratedByEmailAddresses.size());
+        }
+    }
 }
