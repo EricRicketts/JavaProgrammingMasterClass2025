@@ -205,4 +205,43 @@ public class ContactListTest {
             assertEquals(expectedContactsFromEmail, contactSetGeneratedByEmailAddresses);
         }
     }
+
+    @Nested
+    @DisplayName("Add a contact to a set of contacts")
+    class TestAddContactToASetOfContacts {
+
+        @Test
+        public void addContactToASetOfContactWithPhoneNumbers() {
+            Set<Contact> contactSetGeneratedByPhoneNumbers =
+                createSetFromPhoneNumbers(PHONE_DATA_FIRST);
+
+            assertEquals(8, contactSetGeneratedByPhoneNumbers.size());
+            Contact newContact = Contact.withPhone(
+                "Marvin",
+                "Buster",
+                "Smith",
+                "5105181673"
+            );
+
+            contactSetGeneratedByPhoneNumbers.add(newContact);
+            assertEquals(9, contactSetGeneratedByPhoneNumbers.size());
+        }
+
+        @Test
+        public void addContactToASetOfContactEmailAddresses() {
+            Set<Contact> contactSetGeneratedByEmailAddresses =
+                createSetFromEmailAddresses(EMAIL_DATA_FIRST);
+
+            assertEquals(6, contactSetGeneratedByEmailAddresses.size());
+            Contact newContact = Contact.withEmail(
+                "Marvin",
+                "Buster",
+                "Smith",
+                "marvin_buster@example.com"
+            );
+
+            contactSetGeneratedByEmailAddresses.add(newContact);
+            assertEquals(7, contactSetGeneratedByEmailAddresses.size());
+        }
+    }
 }
