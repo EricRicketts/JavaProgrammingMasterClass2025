@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ContactListTest {
 
@@ -246,8 +247,8 @@ public class ContactListTest {
     }
 
     @Nested
-    @DisplayName("Remove a contact to a set of contacts")
-    class TestRemoveContactToASetOfContacts {
+    @DisplayName("Remove a contact from a set of contacts")
+    class TestRemoveContactFromASetOfContacts {
 
         @Test
         public void removeContactToASetOfContactWithPhoneNumbers() {
@@ -281,6 +282,41 @@ public class ContactListTest {
 
             contactSetGeneratedByEmailAddresses.remove(newContact);
             assertEquals(5, contactSetGeneratedByEmailAddresses.size());
+        }
+    }
+
+    @Nested
+    @DisplayName("test that a set contains a contact")
+    class TestThatASetContainsAContact {
+
+        @Test
+        public void testSetContainsAPhoneContact() {
+            Set<Contact> contactSetGeneratedByPhoneNumbers =
+                createSetFromPhoneNumbers(PHONE_DATA_FIRST);
+
+            Contact contact = Contact.withPhone(
+                "Robin",
+                "",
+                "Hood",
+                "5647893000"
+            );
+
+            assertTrue(contactSetGeneratedByPhoneNumbers.contains(contact));
+        }
+
+        @Test
+        public void testSetContainsAnEmailContact() {
+            Set<Contact> contactSetGeneratedByEmailAddress =
+                createSetFromEmailAddresses(EMAIL_DATA_FIRST);
+
+            Contact contact = Contact.withEmail(
+                "Linus",
+                "",
+                "Van Pelt",
+                "lvpelt2015@gmail.com"
+            );
+
+            assertTrue(contactSetGeneratedByEmailAddress.contains(contact));
         }
     }
 }
