@@ -10,17 +10,19 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class ContactListTest {
 
     private final String PHONE_DATA_FIRST = """
         Charlie Brown, 3334445555
-        Maid Marion, 1234567890
+        Maid Marion, 9055465021
         Mickey Mouse, 9998887777
-        Mickey Mouse, 1247489758
+        Mickey Mouse, 9759998212
         Minnie Mouse, 4567805666
         Robin Hood, 5647893000
         Robin Hood, 7899028222
-        Lucy Van Pelt, 5642086852
+        Lucy Van Pelt, 9759998212
         Mickey Mouse, 9998887777
         """;
 
@@ -33,6 +35,58 @@ public class ContactListTest {
         Daffy Duck, daffy@google.com
         """;
 
+    private Set<Contact> expectedContactsFromPhone = new HashSet<>(
+        List.of(
+            Contact.withPhone(
+                "Charlie",
+                "",
+                "Brown",
+                "3334445555"
+            ),
+            Contact.withPhone(
+                "Maid",
+                "",
+                "Marion",
+                "9055465021"
+            ),
+            Contact.withPhone(
+                "Mickey",
+                "",
+                "Mouse",
+                "9998887777"
+            ),
+            Contact.withPhone(
+                "Mickey",
+                "",
+                "Mouse",
+                "9759998212"
+            ),
+            Contact.withPhone(
+                "Minnie",
+                "",
+                "Mouse",
+                "4567805666"
+            ),
+            Contact.withPhone(
+                "Robin",
+                "",
+                "Hood",
+                "5647893000"
+            ),
+            Contact.withPhone(
+                "Robin",
+                "",
+                "Hood",
+                "7899028222"
+            ),
+            Contact.withPhone(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "9759998212"
+            )
+        )
+    );
 
     @Nested
     @DisplayName("List of Contacts From Phone Data")
@@ -49,12 +103,21 @@ public class ContactListTest {
                 String contactName = dataForContactAndPhoneNumber[0].trim();
                 String contactPhoneNumber = dataForContactAndPhoneNumber[1].trim();
 
-                String[] firstAndLastNames = contactName.split("\\s+");
+                String[] firstAndLastNames = contactName.split("\\s+", 2);
                 String firstName = firstAndLastNames[0];
                 String lastName = firstAndLastNames[1];
 
-                int x = 1;
+                Contact createdContactFromPhoneNumber = Contact.withPhone(
+                    firstName,
+                    "",
+                    lastName,
+                    contactPhoneNumber
+                );
+                contactSetGeneratedByPhoneNumbers.add(createdContactFromPhoneNumber);
             }
+
+            assertEquals(8, contactSetGeneratedByPhoneNumbers.size());
+            assertEquals(expectedContactsFromPhone, contactSetGeneratedByPhoneNumbers);
         }
     }
 }

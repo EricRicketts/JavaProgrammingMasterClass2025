@@ -142,7 +142,9 @@ public class Contact {
         String lastName,
         String phoneNumber) {
 
-        String email = firstName.toLowerCase() + "_" + lastName.toLowerCase() + "@example.org";
+        String email = (firstName + "_" + lastName)
+            .toLowerCase(java.util.Locale.ROOT)
+            .replaceAll("\\s+", "_") + "@example.org";
 
         return new Contact(firstName, middleName, lastName, email, phoneNumber);
     }
@@ -154,14 +156,22 @@ public class Contact {
         if (this == object) return true;
 
         Contact contact = (Contact) object;
-        return this.getFullName().equals(contact.getFullName()) &&
+        return this.getFirstName().equals(contact.getFirstName()) &&
+            this.getMiddleName().equals(contact.getMiddleName()) &&
+            this.getLastName().equals(contact.getLastName()) &&
             Objects.equals(this.getEmail(), contact.getEmail()) &&
             Objects.equals(this.getPhoneNumber(), contact.getPhoneNumber());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.getFullName(), this.getEmail(), this.getPhoneNumber());
+        return Objects.hash(
+            this.getFirstName(),
+            this.getMiddleName(),
+            this.getLastName(),
+            this.getEmail(),
+            this.getPhoneNumber()
+        );
     }
 
     @Override
