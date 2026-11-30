@@ -264,6 +264,15 @@ public class ContactTest {
             assertEquals("(212) 555-0123", contact.getPhoneNumber());
             assertEquals("james_ricketts@example.org", contact.getEmail());
         }
+
+        @Test
+        public void testNoArgumentConstructor() {
+            contact = new Contact();
+
+            assertEquals("John Wright Doe", contact.getFullName());
+            assertEquals("(212) 555-0123", contact.getPhoneNumber());
+            assertEquals("john_doe@example.com", contact.getEmail());
+        }
     }
 
     @Nested
@@ -285,7 +294,6 @@ public class ContactTest {
 
         @Test
         public void testMergeContactsWithDifferentFirstNames() {
-            assertEquals("Eric", contact.getFirstName());
             Contact expectedContact = new Contact(
                 "James",
                 "Vernon",
@@ -297,6 +305,105 @@ public class ContactTest {
             contact.mergeContactData(expectedContact);
 
             assertEquals("James", contact.getFirstName());
+            assertEquals("Vernon", contact.getMiddleName());
+            assertEquals("Ricketts", contact.getLastName());
+            assertEquals("eric_ricketts@icloud.com", contact.getEmail());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
+        }
+
+        @Test
+        public void testMergeContactsWithDifferentMiddleNames() {
+            Contact expectedContact = new Contact(
+                "Eric",
+                "Wright",
+                "Ricketts",
+                "eric_ricketts@icloud.com",
+                "9194495529"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("Eric", contact.getFirstName());
+            assertEquals("Wright", contact.getMiddleName());
+            assertEquals("Ricketts", contact.getLastName());
+            assertEquals("eric_ricketts@icloud.com", contact.getEmail());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
+        }
+
+        @Test
+        public void testMergeContactsWithDifferentLastNames() {
+            Contact expectedContact = new Contact(
+                "Eric",
+                "Vernon",
+                "Rosebud",
+                "eric_ricketts@icloud.com",
+                "9194495529"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("Eric", contact.getFirstName());
+            assertEquals("Vernon", contact.getMiddleName());
+            assertEquals("Rosebud", contact.getLastName());
+            assertEquals("eric_ricketts@icloud.com", contact.getEmail());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
+        }
+
+        @Test
+        public void testMergeContactsWithDifferentEmails() {
+            Contact expectedContact = new Contact(
+                "Eric",
+                "Vernon",
+                "Ricketts",
+                "foo_bar@example.com",
+                "9194495529"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("Eric", contact.getFirstName());
+            assertEquals("Vernon", contact.getMiddleName());
+            assertEquals("Ricketts", contact.getLastName());
+            assertEquals("foo_bar@example.com", contact.getEmail());
+            assertEquals("(919) 449-5529", contact.getPhoneNumber());
+        }
+
+        @Test
+        public void testMergeContactsWithDifferentPhoneNumbers() {
+            Contact expectedContact = new Contact(
+                "Eric",
+                "Vernon",
+                "Ricketts",
+                "eric_ricketts@icloud.com",
+                "9055465021"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("Eric", contact.getFirstName());
+            assertEquals("Vernon", contact.getMiddleName());
+            assertEquals("Ricketts", contact.getLastName());
+            assertEquals("eric_ricketts@icloud.com", contact.getEmail());
+            assertEquals("(905) 546-5021", contact.getPhoneNumber());
+        }
+
+        @Test
+        public void testMergeContactsWithCompletelyDifferentData() {
+            Contact expectedContact = new Contact(
+                "John",
+                "Nobody",
+                "Doe",
+                "john_doe@example.com",
+                "9197465544"
+            );
+
+            contact.mergeContactData(expectedContact);
+
+            assertEquals("John", contact.getFirstName());
+            assertEquals("Nobody", contact.getMiddleName());
+            assertEquals("Doe", contact.getLastName());
+            assertEquals("john_doe@example.com", contact.getEmail());
+            assertEquals("(919) 746-5544", contact.getPhoneNumber());
         }
     }
 }

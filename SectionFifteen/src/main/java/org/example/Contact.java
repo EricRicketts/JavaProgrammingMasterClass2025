@@ -29,7 +29,12 @@ public class Contact {
     }
 
     public Contact() {
-        this("Joe", "Wright", "Black", "joe_black@eample.org","2125550123");
+        this(
+            "John",
+            "Wright",
+            "Doe",
+            "john_doe@example.com",
+            "2125550123");
     }
 
     public String getFirstName() {
@@ -109,12 +114,15 @@ public class Contact {
         if (!currentFullName.equals(contactFullName)) {
             this.setFullName(contactFullName);
             mergedContact.setFullName(contactFullName);
-        } else if (!currentEmail.equals(contactEmail)) {
+        }
+        if (!currentEmail.equals(contactEmail)) {
             this.setEmail(contactEmail);
             mergedContact.setEmail(contactEmail);
-        } else if (!currentPhoneNumber.equals(contactPhoneNumber)){
-            this.setPhoneNumber(contactPhoneNumber);
-            mergedContact.setPhoneNumber(contactPhoneNumber);
+        }
+        if (!currentPhoneNumber.equals(contactPhoneNumber)){
+            String unFormattedPhoneNumber = this.unTransFormPhoneNumber(contactPhoneNumber);
+            this.setPhoneNumber(unFormattedPhoneNumber);
+            mergedContact.setPhoneNumber(unFormattedPhoneNumber);
         }
 
         return mergedContact;
@@ -211,5 +219,15 @@ public class Contact {
         return Objects.nonNull(phoneNumber) &&
             !phoneNumber.isEmpty() &&
             phoneNumber.chars().allMatch(Character::isDigit);
+    }
+
+    private String unTransFormPhoneNumber(String phoneNumber) {
+        phoneNumber = phoneNumber
+            .replaceAll("[()]", "")
+            .replaceAll("\\s+", "")
+            .replaceAll("-", "")
+            .replaceAll("L", "");
+
+        return phoneNumber;
     }
 }
