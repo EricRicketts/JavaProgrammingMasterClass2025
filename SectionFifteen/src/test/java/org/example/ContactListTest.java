@@ -33,8 +33,49 @@ public class ContactListTest {
         Robin Hood, rhood@gmail.com
         Linus Van Pelt, lvpelt2015@gmail.com
         Daffy Duck, daffy@google.com
+        Mickey Mouse, micky1@aws.com
         """;
 
+    private Set<Contact> expectedContactsFromEmail = new HashSet<>(
+        List.of(
+            Contact.withEmail(
+                "Mickey",
+                "",
+                "Mouse",
+                "mckmouse@gmail.com"
+            ),
+            Contact.withEmail(
+                "Mickey",
+                "",
+                "Mouse",
+                "micky1@aws.com"
+            ),
+            Contact.withEmail(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie@verizon.net"
+            ),
+            Contact.withEmail(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com"
+            ),
+            Contact.withEmail(
+                "Linus",
+                "",
+                "Van Pelt",
+                "lvpelt2015@gmail.com"
+            ),
+            Contact.withEmail(
+                "Daffy",
+                "",
+                "Duck",
+                "daffy@google.com"
+            )
+        )
+    );
     private Set<Contact> expectedContactsFromPhone = new HashSet<>(
         List.of(
             Contact.withPhone(
@@ -118,6 +159,39 @@ public class ContactListTest {
 
             assertEquals(8, contactSetGeneratedByPhoneNumbers.size());
             assertEquals(expectedContactsFromPhone, contactSetGeneratedByPhoneNumbers);
+        }
+    }
+
+    @Nested
+    @DisplayName("List of Contacts From Email Data")
+    class TestListOfContactsFromEmailDaa {
+
+        private List<Contact> resultantContactListFromEmailData = new ArrayList<>();
+
+        @Test
+        public void testSetCreationWithPhoneNumbers() {
+            Set<Contact> contactSetGeneratedByEmailAddresses = new HashSet<>();
+            String[] contactsAndEmails = EMAIL_DATA_FIRST.split("\\n");
+            for (String contactAndEmail : contactsAndEmails) {
+                String[] dataForContactAndEmail = contactAndEmail.split(",");
+                String contactName = dataForContactAndEmail[0].trim();
+                String contactEmail = dataForContactAndEmail[1].trim();
+
+                String[] firstAndLastNames = contactName.split("\\s+", 2);
+                String firstName = firstAndLastNames[0];
+                String lastName = firstAndLastNames[1];
+
+                Contact createdContactFromEmail = Contact.withEmail(
+                    firstName,
+                    "",
+                    lastName,
+                    contactEmail
+                );
+                contactSetGeneratedByEmailAddresses.add(createdContactFromEmail);
+            }
+
+            assertEquals(6, contactSetGeneratedByEmailAddresses.size());
+            assertEquals(expectedContactsFromEmail, contactSetGeneratedByEmailAddresses);
         }
     }
 }
