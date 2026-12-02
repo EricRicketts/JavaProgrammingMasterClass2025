@@ -2,7 +2,7 @@ package org.example;
 
 public enum Priority {
 
-    LOW, MEDIUM, HIGH;
+    HIGH, MEDIUM, LOW;
 
     @Override
     public String toString() {
