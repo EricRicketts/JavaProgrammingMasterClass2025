@@ -2,20 +2,22 @@ package org.example;
 
 public class Task implements Comparable<Task> {
 
-    private String assignee, projectName, projectDescription, status, priority;
+    private String assignee, projectName, projectDescription;
+    private Status status;
+    private Priority priority;
 
     public Task(
         String assignee,
         String projectName,
         String projectDescription,
-        Status statusValue,
-        Priority priorityValue
+        Status status,
+        Priority priority
     ) {
         this.assignee = assignee;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
-        this.status = statusValue.toString();
-        this.priority = priorityValue.toString();
+        this.status = status;
+        this.priority = priority;
     }
 
     // Getters
@@ -31,11 +33,11 @@ public class Task implements Comparable<Task> {
         return this.projectDescription;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return this.status;
     }
 
-    public String getPriority() {
+    public Priority getPriority() {
         return this.priority;
     }
 
@@ -53,11 +55,11 @@ public class Task implements Comparable<Task> {
     }
 
     public void setStatus(Status status) {
-        this.status = status.toString();
+        this.status = status;
     }
 
     public void setPriority(Priority priority) {
-        this.priority = priority.toString();
+        this.priority = priority;
     }
 
     @Override

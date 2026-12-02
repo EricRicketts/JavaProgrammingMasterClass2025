@@ -44,12 +44,12 @@ public class TaskTest {
 
         @Test
         public void testGetProjectStatus() {
-            assertEquals("in progress", task.getStatus());
+            assertEquals(Status.IN_PROGRESS, task.getStatus());
         }
 
         @Test
         public void testGetProjectPriority() {
-            assertEquals("Medium", task.getPriority());
+            assertEquals(Priority.MEDIUM, task.getPriority());
         }
     }
 
@@ -83,18 +83,18 @@ public class TaskTest {
 
         @Test
         public void testSetProjectStatus() {
-            assertEquals("in progress", task.getStatus());
+            assertEquals(Status.IN_PROGRESS, task.getStatus());
             task.setStatus(Status.IN_QUEUE);
 
-            assertEquals("in queue", task.getStatus());
+            assertEquals(Status.IN_QUEUE, task.getStatus());
         }
 
         @Test
         public void testSetProjectPriority() {
-            assertEquals("Medium", task.getPriority());
+            assertEquals(Priority.MEDIUM, task.getPriority());
             task.setPriority(Priority.LOW);
 
-            assertEquals("Low", task.getPriority());
+            assertEquals(Priority.LOW, task.getPriority());
         }
     }
 
