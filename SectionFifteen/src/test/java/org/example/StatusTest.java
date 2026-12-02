@@ -27,4 +27,24 @@ public class StatusTest {
             assertEquals("NOT_YET_ASSIGNED", Status.NOT_YET_ASSIGNED.name());
         }
     }
+
+    @Nested
+    @DisplayName("test toString for status values")
+    class TestToStringForStatusValues {
+
+        @Test
+        public void testToStringForAssignedStatusValue() {
+            assertEquals("assigned", Status.ASSIGNED.toString());
+        }
+
+        @Test
+        public void testToStringForInProgressStatusValue() {
+            assertEquals("in progress", Status.IN_PROGRESS.toString());
+        }
+
+        @Test
+        public void testToStringForNotYetAssignedStatusValue() {
+            assertEquals("not yet assigned", Status.NOT_YET_ASSIGNED.toString());
+        }
+    }
 }
