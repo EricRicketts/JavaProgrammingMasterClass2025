@@ -14,17 +14,17 @@ public class StatusTest {
 
         @Test
         public void testStatusAssignedValue() {
-            assertEquals("ASSIGNED", Status.ASSIGNED.name());
+            assertEquals("IN_QUEUE", Status.IN_QUEUE.name());
         }
 
         @Test
         public void testStatusInProgressValue() {
-            assertEquals("IN_PROGRESS", Status.IN_PROGRESS.name());
+            assertEquals("ASSIGNED", Status.ASSIGNED.name());
         }
 
         @Test
         public void testStatusNotYetAssignedValue() {
-            assertEquals("NOT_YET_ASSIGNED", Status.NOT_YET_ASSIGNED.name());
+            assertEquals("IN_PROGRESS", Status.IN_PROGRESS.name());
         }
     }
 
@@ -34,17 +34,17 @@ public class StatusTest {
 
         @Test
         public void testToStringForAssignedStatusValue() {
-            assertEquals("assigned", Status.ASSIGNED.toString());
+            assertEquals("in queue", Status.IN_QUEUE.toString());
         }
 
         @Test
         public void testToStringForInProgressStatusValue() {
-            assertEquals("in progress", Status.IN_PROGRESS.toString());
+            assertEquals("assigned", Status.ASSIGNED.toString());
         }
 
         @Test
         public void testToStringForNotYetAssignedStatusValue() {
-            assertEquals("not yet assigned", Status.NOT_YET_ASSIGNED.toString());
+            assertEquals("in progress", Status.IN_PROGRESS.toString());
         }
     }
 }

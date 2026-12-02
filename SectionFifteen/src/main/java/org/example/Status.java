@@ -2,7 +2,7 @@ package org.example;
 
 public enum Status {
 
-     ASSIGNED, IN_PROGRESS, NOT_YET_ASSIGNED;
+     IN_QUEUE, ASSIGNED, IN_PROGRESS;
 
     public String toString() {
         return this.name().toLowerCase().replaceAll("_", " ");

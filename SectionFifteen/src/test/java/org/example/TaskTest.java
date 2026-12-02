@@ -84,9 +84,9 @@ public class TaskTest {
         @Test
         public void testSetProjectStatus() {
             assertEquals("in progress", task.getStatus());
-            task.setStatus(Status.NOT_YET_ASSIGNED);
+            task.setStatus(Status.IN_QUEUE);
 
-            assertEquals("not yet assigned", task.getStatus());
+            assertEquals("in queue", task.getStatus());
         }
 
         @Test
@@ -109,21 +109,21 @@ public class TaskTest {
                 "Eric",
                 "Fund",
                 "Baker",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             Task secondTask = new Task(
                 "Eric",
                 "Helo",
                 "Tight",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             Task thirdTask = new Task(
                 "Eric",
                 "Tetris",
                 "Loose",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             Set<Task> tasks = new HashSet<>(
@@ -161,21 +161,21 @@ public class TaskTest {
                 "Eric",
                 "Fund",
                 "Loose",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             Task secondTask = new Task(
                 "Eric",
                 "Fund",
                 "Tight",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             Task thirdTask = new Task(
                 "Eric",
                 "Fund",
                 "Bare",
-                Status.NOT_YET_ASSIGNED,
+                Status.IN_QUEUE,
                 Priority.LOW);
 
             List<Task> listOfTasks = new ArrayList<>(
