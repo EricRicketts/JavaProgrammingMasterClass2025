@@ -1,6 +1,6 @@
 package org.example;
 
-public class Task {
+public class Task implements Comparable<Task> {
 
     private String assignee, projectName, projectDescription, status, priority;
 
@@ -58,5 +58,19 @@ public class Task {
 
     public void setPriority(Priority priority) {
         this.priority = priority.toString();
+    }
+
+    @Override
+    public int compareTo(Task other) {
+        int firstCompare =
+            this.getProjectName().compareToIgnoreCase(other.getProjectName());
+        int secondCompare =
+            this.getProjectDescription().compareToIgnoreCase(other.getProjectDescription());
+
+        if (firstCompare == 0) {
+            return secondCompare;
+        } else {
+            return firstCompare;
+        }
     }
 }
