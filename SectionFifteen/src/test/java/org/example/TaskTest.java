@@ -13,7 +13,12 @@ public class TaskTest {
 
     @BeforeEach
     public void setUp() {
-//        task = new Task("Eric", "Infrastructure", "Security", IN_PROGRESS, MEDIUM);
+        task = new Task(
+            "Eric",
+            "Infrastructure",
+            "Security",
+            Status.IN_PROGRESS,
+            Priority.MEDIUM);
     }
 
     @Nested
@@ -22,7 +27,27 @@ public class TaskTest {
 
         @Test
         public void testAssigneeGetter() {
-//            assertEquals("Eric", task.getAssignee());
+            assertEquals("Eric", task.getAssignee());
+        }
+
+        @Test
+        public void testProjectNameGetter() {
+            assertEquals("Infrastructure", task.getProjectName());
+        }
+
+        @Test
+        public void testProjectDescriptionGetter() {
+            assertEquals("Security", task.getProjectDescription());
+        }
+
+        @Test
+        public void testGetProjectStatus() {
+            assertEquals("in progress", task.getStatus());
+        }
+
+        @Test
+        public void testGetProjectPriority() {
+            assertEquals("Medium", task.getPriority());
         }
     }
 }

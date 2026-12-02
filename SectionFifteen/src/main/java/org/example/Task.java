@@ -2,6 +2,40 @@ package org.example;
 
 public class Task {
 
-    private String assignee, projectName, description, status, priority;
+    private String assignee, projectName, projectDescription, status, priority;
 
+    public Task(
+        String assignee,
+        String projectName,
+        String projectDescription,
+        Status statusValue,
+        Priority priorityValue
+    ) {
+        this.assignee = assignee;
+        this.projectName = projectName;
+        this.projectDescription = projectDescription;
+        this.status = statusValue.toString();
+        this.priority = priorityValue.toString();
+    }
+
+    // Getters
+    public String getAssignee() {
+        return this.assignee;
+    }
+
+    public String getProjectName() {
+        return this.projectName;
+    }
+
+    public String getProjectDescription() {
+        return this.projectDescription;
+    }
+
+    public String getStatus() {
+        return this.status;
+    }
+
+    public String getPriority() {
+        return this.priority;
+    }
 }
