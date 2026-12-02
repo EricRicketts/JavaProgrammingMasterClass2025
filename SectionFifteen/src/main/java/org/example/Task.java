@@ -10,14 +10,40 @@ public class Task implements Comparable<Task> {
         String assignee,
         String projectName,
         String projectDescription,
-        Status status,
-        Priority priority
+        Priority priority,
+        Status status
     ) {
         this.assignee = assignee;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
-        this.status = status;
         this.priority = priority;
+        this.status = status;
+    }
+
+    public Task(
+        String assignee,
+        String projectName,
+        String projectDescription,
+        Priority priority
+    ) {
+        this(
+            assignee,
+            projectName,
+            projectDescription,
+            priority,
+            assignee == null ? Status.IN_QUEUE : Status.ASSIGNED);
+    }
+
+    public Task(
+        String projectName,
+        String projectDescription,
+        Priority priority
+    ) {
+        this(
+            null,
+            projectName,
+            projectDescription,
+            priority);
     }
 
     // Getters

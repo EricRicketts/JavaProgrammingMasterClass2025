@@ -19,8 +19,8 @@ public class TaskTest {
             "Eric",
             "Infrastructure",
             "Security",
-            Status.IN_PROGRESS,
-            Priority.MEDIUM);
+            Priority.MEDIUM,
+            Status.IN_PROGRESS);
     }
 
     @Nested
