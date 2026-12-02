@@ -27,4 +27,24 @@ public class PriorityTest {
             assertEquals("HIGH", Priority.HIGH.name());
         }
     }
+
+    @Nested
+    @DisplayName("test each toString for priority value")
+    class TestToStringForEachPriorityValue {
+
+        @Test
+        public void testToStringForLowPriorityValue() {
+            assertEquals("Low", Priority.LOW.toString());
+        }
+
+        @Test
+        public void testToStringForMediumPriorityValue() {
+            assertEquals("Medium", Priority.MEDIUM.toString());
+        }
+
+        @Test
+        public void testToStringForHighPriorityValue() {
+            assertEquals("High", Priority.HIGH.toString());
+        }
+    }
 }
