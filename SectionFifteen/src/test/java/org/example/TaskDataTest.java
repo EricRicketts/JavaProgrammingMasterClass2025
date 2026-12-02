@@ -1,10 +1,7 @@
 package org.example;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-import javax.xml.crypto.Data;
-import java.security.Policy;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,6 +56,18 @@ public class TaskDataTest {
     Infrastructure       DB Access                 Medium     carol      in queue
     Infrastructure       Logging                   High       carol      in progress
     Infrastructure       Password Policy           Medium     carol      in queue
+    """;
+
+    private String expectedAnnDataSorted = """
+    __________________________________________________________________________________________
+    Ann's Tasks
+    __________________________________________________________________________________________
+    Infrastructure       Security                  High       ann        in progress
+    Data Design          Encryption Policy         High       ann        in queue
+    Research             Cloud solutions           Medium     ann        in progress
+    Infrastructure       Password Policy           Medium     ann        in progress
+    Data Design          Project Table             Medium     ann        in queue
+    Data Access          Write Views               Low        ann        in progress
     """;
 
     public static String sortAndPrint(
@@ -117,5 +126,14 @@ public class TaskDataTest {
         String carolTasksResult = sortAndPrint("Carol's Tasks", carolTasks);
 
         assertEquals(expectedCarolData, carolTasksResult);
+    }
+
+    @Test
+    public void testSortByPriority() {
+        Comparator<Task> sortByPriority = Comparator.comparing(Task::getPriority);
+        Set<Task> annTasks = TaskData.getTasks("ann");
+        String annTasksResult = sortAndPrint("Ann's Tasks", annTasks, sortByPriority);
+
+        assertEquals(expectedAnnDataSorted, annTasksResult);
     }
 }
