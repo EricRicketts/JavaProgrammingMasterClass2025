@@ -38,4 +38,25 @@ public class Task {
     public String getPriority() {
         return this.priority;
     }
+
+    // Setters
+    public void setAssignee(String assignee) {
+        this.assignee = assignee;
+    }
+
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
+
+    public void setProjectDescription(String projectDescription) {
+        this.projectDescription = projectDescription;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status.toString();
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority.toString();
+    }
 }

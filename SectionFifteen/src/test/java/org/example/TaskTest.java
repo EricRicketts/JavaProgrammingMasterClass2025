@@ -50,4 +50,49 @@ public class TaskTest {
             assertEquals("Medium", task.getPriority());
         }
     }
+
+    @Nested
+    @DisplayName("test task setters")
+    class TestTaskSetters {
+
+        @Test
+        public void testAssigneeSetter() {
+            assertEquals("Eric", task.getAssignee());
+            task.setAssignee("Bruce");
+
+            assertEquals("Bruce", task.getAssignee());
+        }
+
+        @Test
+        public void testProjectNameSetter() {
+            assertEquals("Infrastructure", task.getProjectName());
+            task.setProjectName("Data Design");
+
+            assertEquals("Data Design", task.getProjectName());
+        }
+
+        @Test
+        public void testProjectDescriptionSetter() {
+            assertEquals("Security", task.getProjectDescription());
+            task.setProjectDescription("Password Policy");
+
+            assertEquals("Password Policy", task.getProjectDescription());
+        }
+
+        @Test
+        public void testSetProjectStatus() {
+            assertEquals("in progress", task.getStatus());
+            task.setStatus(Status.NOT_YET_ASSIGNED);
+
+            assertEquals("not yet assigned", task.getStatus());
+        }
+
+        @Test
+        public void testSetProjectPriority() {
+            assertEquals("Medium", task.getPriority());
+            task.setPriority(Priority.LOW);
+
+            assertEquals("Low", task.getPriority());
+        }
+    }
 }
