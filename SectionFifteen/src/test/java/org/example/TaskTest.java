@@ -109,22 +109,22 @@ public class TaskTest {
                 "Eric",
                 "Fund",
                 "Baker",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             Task secondTask = new Task(
                 "Eric",
                 "Helo",
                 "Tight",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             Task thirdTask = new Task(
                 "Eric",
                 "Tetris",
                 "Loose",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             Set<Task> tasks = new HashSet<>(
                 List.of(
@@ -161,22 +161,22 @@ public class TaskTest {
                 "Eric",
                 "Fund",
                 "Loose",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             Task secondTask = new Task(
                 "Eric",
                 "Fund",
                 "Tight",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             Task thirdTask = new Task(
                 "Eric",
                 "Fund",
                 "Bare",
-                Status.IN_QUEUE,
-                Priority.LOW);
+                Priority.LOW,
+                Status.IN_QUEUE);
 
             List<Task> listOfTasks = new ArrayList<>(
                 List.of(

@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.Objects;
+
 public class Task implements Comparable<Task> {
 
     private String assignee, projectName, projectDescription;
@@ -86,6 +88,32 @@ public class Task implements Comparable<Task> {
 
     public void setPriority(Priority priority) {
         this.priority = priority;
+    }
+
+    @Override
+    public String toString() {
+        return "%-20s %-25s %-10s %-10s %s".formatted(
+            projectName,
+            projectDescription,
+            priority,
+            assignee,
+            status
+        );
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Task task = (Task) o;
+        return
+            Objects.equals(getProjectName(), task.getProjectName()) &&
+                Objects.equals(getProjectDescription(), task.getProjectDescription());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getProjectName(), getProjectDescription());
     }
 
     @Override
