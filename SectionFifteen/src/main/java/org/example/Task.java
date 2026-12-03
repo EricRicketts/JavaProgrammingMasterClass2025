@@ -107,8 +107,8 @@ public class Task implements Comparable<Task> {
         if (o == null || getClass() != o.getClass()) return false;
         Task task = (Task) o;
         return
-            Objects.equals(getProjectName(), task.getProjectName()) &&
-                Objects.equals(getProjectDescription(), task.getProjectDescription());
+            Objects.equals(getProjectName().toLowerCase(), task.getProjectName().toLowerCase()) &&
+                Objects.equals(getProjectDescription().toLowerCase(), task.getProjectDescription().toLowerCase());
     }
 
     @Override
