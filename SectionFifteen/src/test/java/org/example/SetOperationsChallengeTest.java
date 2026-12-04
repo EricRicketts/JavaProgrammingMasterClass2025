@@ -109,6 +109,46 @@ public class SetOperationsChallengeTest {
             )
         )
     );
+
+    Set<Task> expectedIntersectionBetweenAllTasksAndAnnTasks = new HashSet<>(
+        List.of(
+        new Task(
+            null,
+            "Infrastructure",
+            "Security",
+            Priority.HIGH,
+            Status.IN_QUEUE
+        ),
+        new Task(
+            null,
+            "Infrastructure",
+            "Password Policy",
+            Priority.MEDIUM,
+            Status.IN_QUEUE
+        ),
+        new Task(
+            null,
+            "Data Design",
+            "Encryption Policy",
+            Priority.HIGH,
+            Status.IN_QUEUE
+        ),
+        new Task(
+            null,
+            "Data Access",
+            "Write Views",
+            Priority.LOW,
+            Status.IN_QUEUE
+        )
+    )
+);
+
+    private static Set<Task> getIntersection(Set<Task> firstSet, Set<Task> secondSet) {
+        firstSet.retainAll(secondSet);
+
+        return firstSet;
+    }
+
     private static Set<Task> getUnion(List<Set<Task>> setsOfTasks) {
         Set<Task> unionOfSets = new HashSet<>();
 
@@ -148,6 +188,18 @@ public class SetOperationsChallengeTest {
             actualUnionResultList.sort(null);
             assertEquals(expectedUnionResultList, actualUnionResultList);
             assertEquals(expectedUnionOfAllSets, actualUnionResult);
+        }
+    }
+
+    @Nested
+    @DisplayName("test the intersection of two sets")
+    class TestTheIntersectionOfTwoSets {
+
+        @Test
+        public void testIntersectionBetweenAllTasksAndAnnTasks() {
+            Set<Task> intersectionBetweenAllAndAnn = getIntersection(allTasks, annTasks);
+
+            assertEquals(expectedIntersectionBetweenAllTasksAndAnnTasks, intersectionBetweenAllAndAnn);
         }
     }
 }
