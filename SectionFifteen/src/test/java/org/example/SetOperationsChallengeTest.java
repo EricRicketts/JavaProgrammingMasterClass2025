@@ -112,36 +112,61 @@ public class SetOperationsChallengeTest {
 
     Set<Task> expectedIntersectionBetweenAllTasksAndAnnTasks = new HashSet<>(
         List.of(
-        new Task(
-            null,
-            "Infrastructure",
-            "Security",
-            Priority.HIGH,
-            Status.IN_QUEUE
-        ),
-        new Task(
-            null,
-            "Infrastructure",
-            "Password Policy",
-            Priority.MEDIUM,
-            Status.IN_QUEUE
-        ),
-        new Task(
-            null,
-            "Data Design",
-            "Encryption Policy",
-            Priority.HIGH,
-            Status.IN_QUEUE
-        ),
-        new Task(
-            null,
-            "Data Access",
-            "Write Views",
-            Priority.LOW,
-            Status.IN_QUEUE
+            new Task(
+                null,
+                "Infrastructure",
+                "Security",
+                Priority.HIGH,
+                Status.IN_QUEUE
+            ),
+            new Task(
+                null,
+                "Infrastructure",
+                "Password Policy",
+                Priority.MEDIUM,
+                Status.IN_QUEUE
+            ),
+            new Task(
+                null,
+                "Data Design",
+                "Encryption Policy",
+                Priority.HIGH,
+                Status.IN_QUEUE
+            ),
+            new Task(
+                null,
+                "Data Access",
+                "Write Views",
+                Priority.LOW,
+                Status.IN_QUEUE
+            )
         )
-    )
-);
+    );
+
+    Set<Task> expectedDifferenceBetweenBobAndCarolTasks = new HashSet<>(
+        List.of(
+            new Task(
+                "bob",
+                "Infrastructure",
+                "Security",
+                Priority.HIGH,
+                Status.IN_PROGRESS
+            ),
+            new Task(
+                "bob",
+                    "Data Design",
+                    "Encryption Policy",
+                Priority.HIGH,
+                Status.IN_QUEUE
+            )
+        )
+    );
+
+    private static Set<Task> getDifference(Set<Task> firstSet, Set<Task> secondSet) {
+        firstSet.removeAll(secondSet);
+
+        return firstSet;
+    }
 
     private static Set<Task> getIntersection(Set<Task> firstSet, Set<Task> secondSet) {
         firstSet.retainAll(secondSet);
@@ -200,6 +225,18 @@ public class SetOperationsChallengeTest {
             Set<Task> intersectionBetweenAllAndAnn = getIntersection(allTasks, annTasks);
 
             assertEquals(expectedIntersectionBetweenAllTasksAndAnnTasks, intersectionBetweenAllAndAnn);
+        }
+    }
+
+    @Nested
+    @DisplayName("test the difference of two sets")
+    class TestTheDifferenceOfTwoSets {
+
+        @Test
+        public void testDifferenceBetweenBobTasksAndCarolTasks() {
+            Set<Task> differenceBetweenBobAndCarol = getDifference(bobTasks, carolTasks);
+
+            assertEquals(expectedDifferenceBetweenBobAndCarolTasks, differenceBetweenBobAndCarol);
         }
     }
 }
