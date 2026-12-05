@@ -11,6 +11,180 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TreeSetTest {
 
+    Comparator<Contact> sortByName = Comparator.comparing(Contact::getFullName);
+    List<Contact> fullListOfContacts = new ArrayList<>(
+        List.of(
+            new Contact(
+                "Maid",
+                "",
+                "Marion",
+                "maid_marion@example.com",
+                "4185438090"
+            ),
+            new Contact(
+                "Charlie",
+                "",
+                "Brown",
+                "charlie_brown@example.com",
+                "5875302271"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "mickey_mouse@example.com",
+                "5875302271"
+            ),
+            new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "robin_hood@example.com",
+                "4433071473"
+            ),
+            new Contact(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "lucy_vanpelt@example.com",
+                "3294201792"
+            ),
+            new Contact(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie_mouse@example.com",
+                "7702126011"
+            ),
+            new Contact(
+                "Daffy",
+                "",
+                "Duck",
+                "daffy_duck@google.com",
+                "7702126011"
+            ),
+            new Contact(
+                "Linus",
+                "",
+                "Van Pelt",
+                "lvpelt2015@gmail.com",
+                "4779623907"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "mckmouse@gmail.com",
+                "4787973175"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "micky1@aws.com",
+                "9489146246"
+            ),
+            new Contact(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie@verizon.net",
+                "2687635180"
+            ),
+            new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            )
+        )
+    );
+    List<Contact> expectedEmails = new ArrayList<>(
+        List.of(
+            new Contact(
+                "Daffy",
+                "",
+                "Duck",
+                "daffy_duck@google.com",
+                "7702126011"
+            ),
+            new Contact(
+                "Linus",
+                "",
+                "Van Pelt",
+                "lvpelt2015@gmail.com",
+                "4779623907"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "mckmouse@gmail.com",
+                "4787973175"
+            ),
+            new Contact(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie@verizon.net",
+                "2687635180"
+            ),
+            new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            )
+        )
+    );
+    List<Contact> emails = new ArrayList<>(
+        List.of(
+            new Contact(
+            "Daffy",
+            "",
+            "Duck",
+            "daffy_duck@google.com",
+            "7702126011"
+        ),
+            new Contact(
+            "Linus",
+            "",
+            "Van Pelt",
+            "lvpelt2015@gmail.com",
+            "4779623907"
+        ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "mckmouse@gmail.com",
+                "4787973175"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "micky1@aws.com",
+                "9489146246"
+            ),
+            new Contact(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie@verizon.net",
+                "2687635180"
+            ),
+            new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            )
+        )
+    );
     List<Contact> phones = new ArrayList<>(
         List.of(
             new Contact(
@@ -111,8 +285,7 @@ public class TreeSetTest {
 
         @Test
         public void testSortContactsByName() {
-            Comparator<Contact> sortByName = Comparator.comparing(Contact::getFullName);
-            NavigableSet<Contact> contactsSortedByName = new TreeSet(sortByName);
+            NavigableSet<Contact> contactsSortedByName = new TreeSet<>(sortByName);
             contactsSortedByName.addAll(phones);
 
             assertEquals(expectedContactSort, contactsSortedByName);
@@ -126,6 +299,56 @@ public class TreeSetTest {
             phones.forEach(contact -> justNames.add(contact.getFullName()));
 
             assertEquals(expectedNames, justNames.toString());
+        }
+
+        @Test
+        public void testAddEmailContacts() {
+            NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
+            fullSet.addAll(emails);
+            HashSet<Contact> expectedEmailSet = new HashSet<>(expectedEmails);
+
+            assertEquals(expectedEmailSet, fullSet);
+        }
+
+        @Test
+        public void testBothPhoneAndEmailContacts() {
+            List<Contact> fullList = new ArrayList<>(phones);
+            fullList.addAll(emails);
+            fullList.sort(sortByName);
+            fullListOfContacts.sort(sortByName);
+
+            assertEquals(fullListOfContacts, fullList);
+        }
+
+        @Test
+        public void testMinMaxFirstAndLastContacts() {
+            Contact expectedFirst = new Contact(
+                "Charlie",
+                "",
+                "Brown",
+                "charlie_brown@example.com",
+                "5875302271"
+            );
+            Contact expectedLast = new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            );
+            NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
+            fullSet.addAll(emails);
+            fullSet.addAll(phones);
+
+            Contact min = Collections.min(fullSet, sortByName);
+            Contact max = Collections.max(fullSet, sortByName);
+            Contact first = fullSet.first();
+            Contact last = fullSet.last();
+
+            assertEquals(expectedFirst, min);
+            assertEquals(expectedFirst, first);
+            assertEquals(expectedLast, max);
+            assertEquals(expectedLast, last);
         }
     }
 }
