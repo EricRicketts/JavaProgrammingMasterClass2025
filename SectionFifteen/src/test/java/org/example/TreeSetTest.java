@@ -350,5 +350,85 @@ public class TreeSetTest {
             assertEquals(expectedLast, max);
             assertEquals(expectedLast, last);
         }
+
+        @Test
+        public void testFirstAndLastPolling() {
+            // Remember when adding to a Set duplicates are not added.
+            // In this case equal Contacts are equal on the basis of firstName, middleName, lastName,
+            // email and phoneNumber.
+            Contact expectedFirst = new Contact(
+                "Charlie",
+                "",
+                "Brown",
+                "charlie_brown@example.com",
+                "5875302271"
+            );
+            Contact expectedLast = new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            );
+            List<Contact> finalExpectedList = List.of(
+                    new Contact(
+                        "Daffy",
+                        "",
+                        "Duck",
+                        "daffy_duck@google.com",
+                        "7702126011"
+                    ),
+                    new Contact(
+                        "Linus",
+                        "",
+                        "Van Pelt",
+                        "lvpelt2015@gmail.com",
+                        "4779623907"
+                    ),
+                    new Contact(
+                        "Lucy",
+                        "",
+                        "Van Pelt",
+                        "lucy_vanpelt@example.com",
+                        "3294201792"
+                    ),
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    )
+                );
+
+            NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
+            fullSet.addAll(emails);
+            fullSet.addAll(phones);
+
+            assertEquals(8, fullSet.size());
+            Contact firstPoll = fullSet.pollFirst();
+            Contact lastPoll = fullSet.pollLast();
+
+            assertEquals(expectedFirst, firstPoll);
+            assertEquals(expectedLast, lastPoll);
+            assertEquals(6, fullSet.size());
+
+            assertEquals(finalExpectedList, new ArrayList<>(fullSet));
+        }
+
     }
 }
