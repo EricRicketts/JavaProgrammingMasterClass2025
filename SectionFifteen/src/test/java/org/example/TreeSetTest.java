@@ -1,5 +1,6 @@
 package org.example;
 
+import com.sun.source.tree.Tree;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -115,6 +116,16 @@ public class TreeSetTest {
             contactsSortedByName.addAll(phones);
 
             assertEquals(expectedContactSort, contactsSortedByName);
+        }
+
+        @Test
+        public void testPrintTheContactNames() {
+            String expectedNames = "[Charlie Brown, Lucy Van Pelt, Maid Marion, Mickey Mouse, " +
+                "Minnie Mouse, Robin Hood]";
+            NavigableSet<String> justNames = new TreeSet<>();
+            phones.forEach(contact -> justNames.add(contact.getFullName()));
+
+            assertEquals(expectedNames, justNames.toString());
         }
     }
 }
