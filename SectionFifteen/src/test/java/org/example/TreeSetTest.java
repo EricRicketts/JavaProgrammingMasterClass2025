@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
+import static org.example.ContactData.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TreeSetTest {
@@ -16,23 +17,25 @@ public class TreeSetTest {
     Comparator<Contact> sortByName = Comparator.comparing(Contact::getFullName);
     Comparator<Contact> sortByAll =
         Comparator.comparing(Contact::getFullName)
-        .thenComparing(Contact::getEmail)
-        .thenComparing(Contact::getPhoneNumber);
+            .thenComparing(Contact::getEmail)
+            .thenComparing(Contact::getPhoneNumber);
 
     Contact lucy = new Contact(
-"Lucy",
-    "",
-    "Van Pelt",
-    "lucy_vanpelt@example.com",
-    "3294201792"
+        "Lucy",
+        "",
+        "Van Pelt",
+        "lucy_vanpelt@example.com",
+        "3294201792"
     );
+
     Contact robinHood = new Contact(
-"Robin",
-"",
-"Hood",
-"rhood@gmail.com",
-"3694418619"
+        "Robin",
+        "",
+        "Hood",
+        "rhood@gmail.com",
+        "3694418619"
     );
+
     Contact daffy = new Contact(
         "Daffy",
         "",
@@ -47,172 +50,6 @@ public class TreeSetTest {
         "Duck",
         "daisy_duck@example.com",
         "5019262756"
-    );
-
-    Contact snoopy = new Contact(
-        "Snoopy",
-        "",
-        "Dog",
-        "snoppy@example.com",
-        "2239190967"
-    );
-
-    Contact archie = new Contact(
-        "Archie",
-        "",
-        "Andrews",
-        "archie@example.com",
-        "3288572537"
-    );
-
-    List<Contact> fullListOfContacts = new ArrayList<>(
-        List.of(
-            new Contact(
-                "Maid",
-                "",
-                "Marion",
-                "maid_marion@example.com",
-                "4185438090"
-            ),
-            new Contact(
-                "Charlie",
-                "",
-                "Brown",
-                "charlie_brown@example.com",
-                "5875302271"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "mickey_mouse@example.com",
-                "5875302271"
-            ),
-            new Contact(
-                "Robin",
-                "",
-                "Hood",
-                "robin_hood@example.com",
-                "4433071473"
-            ),
-            new Contact(
-                "Lucy",
-                "",
-                "Van Pelt",
-                "lucy_vanpelt@example.com",
-                "3294201792"
-            ),
-            new Contact(
-                "Minnie",
-                "",
-                "Mouse",
-                "minnie_mouse@example.com",
-                "7702126011"
-            ),
-            new Contact(
-                "Daffy",
-                "",
-                "Duck",
-                "daffy_duck@google.com",
-                "7702126011"
-            ),
-            new Contact(
-                "Linus",
-                "",
-                "Van Pelt",
-                "lvpelt2015@gmail.com",
-                "4779623907"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "mckmouse@gmail.com",
-                "4787973175"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "micky1@aws.com",
-                "9489146246"
-            ),
-            new Contact(
-                "Minnie",
-                "",
-                "Mouse",
-                "minnie@verizon.net",
-                "2687635180"
-            ),
-            new Contact(
-                "Robin",
-                "",
-                "Hood",
-                "rhood@gmail.com",
-                "3694418619"
-            )
-        )
-    );
-
-    List<Contact> fullListOfContactsWithoutDuplicates = new ArrayList<>(
-        List.of(
-            new Contact(
-                "Charlie",
-                "",
-                "Brown",
-                "charlie_brown@example.com",
-                "5875302271"
-            ),
-            new Contact(
-                "Daffy",
-                "",
-                "Duck",
-                "daffy_duck@google.com",
-                "7702126011"
-            ),
-            new Contact(
-                "Linus",
-                "",
-                "Van Pelt",
-                "lvpelt2015@gmail.com",
-                "4779623907"
-            ),
-            new Contact(
-                "Lucy",
-                "",
-                "Van Pelt",
-                "lucy_vanpelt@example.com",
-                "3294201792"
-            ),
-            new Contact(
-                "Maid",
-                "",
-                "Marion",
-                "maid_marion@example.com",
-                "4185438090"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "mckmouse@gmail.com",
-                "4787973175"
-            ),
-            new Contact(
-                "Minnie",
-                "",
-                "Mouse",
-                "minnie@verizon.net",
-                "2687635180"
-            ),
-            new Contact(
-                "Robin",
-                "",
-                "Hood",
-                "rhood@gmail.com",
-                "3694418619"
-            )
-        )
     );
 
     List<Contact> expectedEmails = new ArrayList<>(
@@ -251,100 +88,6 @@ public class TreeSetTest {
                 "Hood",
                 "rhood@gmail.com",
                 "3694418619"
-            )
-        )
-    );
-
-    List<Contact> emails = new ArrayList<>(
-        List.of(
-            new Contact(
-            "Daffy",
-            "",
-            "Duck",
-            "daffy_duck@google.com",
-            "7702126011"
-        ),
-            new Contact(
-            "Linus",
-            "",
-            "Van Pelt",
-            "lvpelt2015@gmail.com",
-            "4779623907"
-        ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "mckmouse@gmail.com",
-                "4787973175"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "micky1@aws.com",
-                "9489146246"
-            ),
-            new Contact(
-                "Minnie",
-                "",
-                "Mouse",
-                "minnie@verizon.net",
-                "2687635180"
-            ),
-            new Contact(
-                "Robin",
-                "",
-                "Hood",
-                "rhood@gmail.com",
-                "3694418619"
-            )
-        )
-    );
-
-    List<Contact> phones = new ArrayList<>(
-        List.of(
-            new Contact(
-                "Maid",
-                "",
-                "Marion",
-                "maid_marion@example.com",
-                "4185438090"
-            ),
-            new Contact(
-                "Charlie",
-                "",
-                "Brown",
-                "charlie_brown@example.com",
-                "5875302271"
-            ),
-            new Contact(
-                "Mickey",
-                "",
-                "Mouse",
-                "mickey_mouse@example.com",
-                "5875302271"
-            ),
-            new Contact(
-                "Robin",
-                "",
-                "Hood",
-                "robin_hood@example.com",
-                "4433071473"
-            ),
-            new Contact(
-                "Lucy",
-                    "",
-                    "Van Pelt",
-                    "lucy_vanpelt@example.com",
-                    "3294201792"
-            ),
-            new Contact(
-                "Minnie",
-                "",
-                "Mouse",
-                "minnie_mouse@example.com",
-                "7702126011"
             )
         )
     );
@@ -403,7 +146,7 @@ public class TreeSetTest {
         @Test
         public void testSortContactsByName() {
             NavigableSet<Contact> contactsSortedByName = new TreeSet<>(sortByName);
-            contactsSortedByName.addAll(phones);
+            contactsSortedByName.addAll(getPhones());
 
             assertEquals(expectedContactSort, contactsSortedByName);
         }
@@ -413,7 +156,7 @@ public class TreeSetTest {
             String expectedNames = "[Charlie Brown, Lucy Van Pelt, Maid Marion, Mickey Mouse, " +
                 "Minnie Mouse, Robin Hood]";
             NavigableSet<String> justNames = new TreeSet<>();
-            phones.forEach(contact -> justNames.add(contact.getFullName()));
+            getPhones().forEach(contact -> justNames.add(contact.getFullName()));
 
             assertEquals(expectedNames, justNames.toString());
         }
@@ -421,7 +164,7 @@ public class TreeSetTest {
         @Test
         public void testAddEmailContacts() {
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
-            fullSet.addAll(emails);
+            fullSet.addAll(getEmails());
             HashSet<Contact> expectedEmailSet = new HashSet<>(expectedEmails);
 
             assertEquals(expectedEmailSet, fullSet);
@@ -429,12 +172,12 @@ public class TreeSetTest {
 
         @Test
         public void testBothPhoneAndEmailContacts() {
-            List<Contact> fullList = new ArrayList<>(phones);
-            fullList.addAll(emails);
+            List<Contact> fullList = new ArrayList<>(getPhones());
+            fullList.addAll(getEmails());
             fullList.sort(sortByName);
-            fullListOfContacts.sort(sortByName);
+            getFullListOfContacts().sort(sortByName);
 
-            assertEquals(fullListOfContacts, fullList);
+            assertEquals(getFullListOfContacts(), fullList);
         }
 
         @Test
@@ -454,8 +197,8 @@ public class TreeSetTest {
                 "3694418619"
             );
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
-            fullSet.addAll(emails);
-            fullSet.addAll(phones);
+            fullSet.addAll(getEmails());
+            fullSet.addAll(getPhones());
 
             Contact min = Collections.min(fullSet, sortByName);
             Contact max = Collections.max(fullSet, sortByName);
@@ -488,53 +231,53 @@ public class TreeSetTest {
                 "3694418619"
             );
             List<Contact> finalExpectedList = List.of(
-                    new Contact(
-                        "Daffy",
-                        "",
-                        "Duck",
-                        "daffy_duck@google.com",
-                        "7702126011"
-                    ),
-                    new Contact(
-                        "Linus",
-                        "",
-                        "Van Pelt",
-                        "lvpelt2015@gmail.com",
-                        "4779623907"
-                    ),
-                    new Contact(
-                        "Lucy",
-                        "",
-                        "Van Pelt",
-                        "lucy_vanpelt@example.com",
-                        "3294201792"
-                    ),
-                    new Contact(
-                        "Maid",
-                        "",
-                        "Marion",
-                        "maid_marion@example.com",
-                        "4185438090"
-                    ),
-                    new Contact(
-                        "Mickey",
-                        "",
-                        "Mouse",
-                        "mckmouse@gmail.com",
-                        "4787973175"
-                    ),
-                    new Contact(
-                        "Minnie",
-                        "",
-                        "Mouse",
-                        "minnie@verizon.net",
-                        "2687635180"
-                    )
-                );
+                new Contact(
+                    "Daffy",
+                    "",
+                    "Duck",
+                    "daffy_duck@google.com",
+                    "7702126011"
+                ),
+                new Contact(
+                    "Linus",
+                    "",
+                    "Van Pelt",
+                    "lvpelt2015@gmail.com",
+                    "4779623907"
+                ),
+                new Contact(
+                    "Lucy",
+                    "",
+                    "Van Pelt",
+                    "lucy_vanpelt@example.com",
+                    "3294201792"
+                ),
+                new Contact(
+                    "Maid",
+                    "",
+                    "Marion",
+                    "maid_marion@example.com",
+                    "4185438090"
+                ),
+                new Contact(
+                    "Mickey",
+                    "",
+                    "Mouse",
+                    "mckmouse@gmail.com",
+                    "4787973175"
+                ),
+                new Contact(
+                    "Minnie",
+                    "",
+                    "Mouse",
+                    "minnie@verizon.net",
+                    "2687635180"
+                )
+            );
 
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByName);
-            fullSet.addAll(emails);
-            fullSet.addAll(phones);
+            fullSet.addAll(getEmails());
+            fullSet.addAll(getPhones());
 
             assertEquals(8, fullSet.size());
             Contact firstPoll = fullSet.pollFirst();
@@ -555,7 +298,7 @@ public class TreeSetTest {
                 floor(E e): Returns the greatest element in the set that is less than or equal
                 to the given element.  It returns null if no such element exists.
 
-               This is the list after the emails and phones have been added:
+               This is the list after the getEmails() and getPhones() have been added:
 
                 Charlie,"",Brown,charlie_brown@example.com,(587) 530-2271
                 Daffy,"",Duck,daffy_duck@google.com,(770) 212-6011
@@ -567,15 +310,15 @@ public class TreeSetTest {
                 Robin,"",Hood,rhood@gmail.com,(369) 441-8619
             */
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByAll);
-            fullSet.addAll(emails);
-            fullSet.addAll(phones);
+            fullSet.addAll(getEmails());
+            fullSet.addAll(getPhones());
 
             Contact expectedFloor = new Contact(
-                    "Daffy",
-                    "",
-                    "Duck",
-                    "daffy_duck@google.com",
-                    "7702126011"
+                "Daffy",
+                "",
+                "Duck",
+                "daffy_duck@google.com",
+                "7702126011"
             );
             Contact expectedCeiling = new Contact(
                 "Linus",
@@ -627,8 +370,8 @@ public class TreeSetTest {
                 "4779623907"
             );
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByAll);
-            fullSet.addAll(emails);
-            fullSet.addAll(phones);
+            fullSet.addAll(getEmails());
+            fullSet.addAll(getPhones());
 
             Contact higher = fullSet.higher(daffy);
             Contact lower = fullSet.lower(daffy);
@@ -640,8 +383,8 @@ public class TreeSetTest {
         @Test
         public void testCeilingAndFloorWithDifferentArguments() {
             NavigableSet<Contact> fullSet = new TreeSet<>(sortByAll);
-            fullSet.addAll(emails);
-            fullSet.addAll(phones);
+            fullSet.addAll(getEmails());
+            fullSet.addAll(getPhones());
 
             Contact ceiling = fullSet.ceiling(daisy);
             Contact floor = fullSet.floor(daisy);
@@ -688,7 +431,7 @@ public class TreeSetTest {
             );
             NavigableSet<Contact> setOfContacts =
                 new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> headSet = setOfContacts.headSet(contact);
             assertEquals(expected, headSet);
@@ -740,7 +483,7 @@ public class TreeSetTest {
             "3294201792"
         );
         setOfContacts = new TreeSet<>(sortByAll);
-        setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+        setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
         SortedSet<Contact> headSet = setOfContacts.headSet(contact, true);
         assertEquals(expected, headSet);
@@ -800,12 +543,12 @@ public class TreeSetTest {
             );
             // Tail set is inclusive by default
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
-            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact) ;
+            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact);
             assertEquals(expected, tailSet);
 
-            tailSet = setOfContacts.tailSet(contact, true) ;
+            tailSet = setOfContacts.tailSet(contact, true);
             assertEquals(expected, tailSet);
         }
 
@@ -852,9 +595,9 @@ public class TreeSetTest {
             );
             // Tail set is inclusive by default
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
-            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact, false) ;
+            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact, false);
             assertEquals(expected, tailSet);
         }
     }
@@ -903,7 +646,7 @@ public class TreeSetTest {
                 part of the subSet output.
             */
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(lucy, robinHood);
             assertEquals(expected, subSet);
@@ -981,7 +724,7 @@ public class TreeSetTest {
                 part of the subSet output.
             */
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
                 lucy, true, robinHood, true
@@ -1027,7 +770,7 @@ public class TreeSetTest {
                 )
             );
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
                 lucy, true, robinHood, false
@@ -1071,7 +814,7 @@ public class TreeSetTest {
                 )
             );
             setOfContacts = new TreeSet<>(sortByAll);
-            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+            setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
                 lucy, false, robinHood, true
@@ -1087,6 +830,7 @@ public class TreeSetTest {
 
         @Test
         public void testTreeSetAutomaticallySortsByAscendingOrder() {
+            List<Contact> fullListOfContacts = ContactData.getFullListOfContacts();
             fullListOfContacts.sort(sortByAll); // This is a List<Contact>
             setOfContacts = new TreeSet<>(sortByAll);
             setOfContacts.addAll(fullListOfContacts);
@@ -1096,7 +840,8 @@ public class TreeSetTest {
 
         @Test
         public void testTreeSetInDescendingOrder() {
-            fullListOfContacts.sort(sortByAll); // This is a List<Contact>
+            List<Contact> fullListOfContacts = ContactData.getFullListOfContacts();
+            fullListOfContacts.sort(sortByAll);
             setOfContacts = new TreeSet<>(sortByAll);
             setOfContacts.addAll(fullListOfContacts);
 
