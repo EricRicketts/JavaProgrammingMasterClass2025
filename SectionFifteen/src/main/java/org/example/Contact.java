@@ -1,8 +1,9 @@
 package org.example;
 
 import java.util.Objects;
+import java.util.Comparator;
 
-public class Contact {
+public class Contact implements Comparable<Contact> {
 
     private String firstName, middleName, lastName;
     String email, phoneNumber;
@@ -239,5 +240,15 @@ public class Contact {
             .replaceAll("L", "");
 
         return phoneNumber;
+    }
+
+    @Override
+    public int compareTo(Contact other) {
+        return Comparator.comparing(Contact::getFirstName)
+            .thenComparing(Contact::getMiddleName)
+            .thenComparing(Contact::getLastName)
+            .thenComparing(Contact::getEmail)
+            .thenComparing(Contact::getPhoneNumber)
+            .compare(this, other);
     }
 }
