@@ -18,6 +18,21 @@ public class TreeSetTest {
         Comparator.comparing(Contact::getFullName)
         .thenComparing(Contact::getEmail)
         .thenComparing(Contact::getPhoneNumber);
+
+    Contact lucy = new Contact(
+"Lucy",
+    "",
+    "Van Pelt",
+    "lucy_vanpelt@example.com",
+    "3294201792"
+    );
+    Contact robinHood = new Contact(
+"Robin",
+"",
+"Hood",
+"rhood@gmail.com",
+"3694418619"
+    );
     Contact daffy = new Contact(
         "Daffy",
         "",
@@ -841,6 +856,140 @@ public class TreeSetTest {
 
             SortedSet<Contact> tailSet = setOfContacts.tailSet(contact, false) ;
             assertEquals(expected, tailSet);
+        }
+    }
+
+    @Nested
+    @DisplayName("test subset method on sets")
+    class TestSubSetMethodOnSets {
+
+        @Test
+        public void TestTwoElementNoBooleans() {
+            SortedSet<Contact> expected = new TreeSet<>(
+                List.of(
+                    new Contact(
+                        "Lucy",
+                        "",
+                        "Van Pelt",
+                        "lucy_vanpelt@example.com",
+                        "3294201792"
+                    ),
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    )
+                )
+            );
+            /*
+                In the case of the subSet method, the fromElement is inclusive if not
+                otherwise specified, so the fromElement in this case, lucy, will be
+                part of the subSet output.
+            */
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+
+            SortedSet<Contact> subSet = setOfContacts.subSet(lucy, robinHood);
+            assertEquals(expected, subSet);
+        }
+
+        @Test
+        public void TestTwoElementsAndIdenticalBooleans() {
+            SortedSet<Contact> firstExpected = new TreeSet<>(
+                List.of(
+                    new Contact(
+                        "Lucy",
+                        "",
+                        "Van Pelt",
+                        "lucy_vanpelt@example.com",
+                        "3294201792"
+                    ),
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    ),
+                    new Contact(
+                        "Robin",
+                        "",
+                        "Hood",
+                        "rhood@gmail.com",
+                        "3694418619"
+                    )
+                )
+            );
+            SortedSet<Contact> secondExpected = new TreeSet<>(
+                List.of(
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    )
+                )
+            );
+            /*
+                In the case of the subSet method, the fromElement is inclusive if not
+                otherwise specified, so the fromElement in this case, lucy, will be
+                part of the subSet output.
+            */
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+
+            SortedSet<Contact> subSet = setOfContacts.subSet(
+                lucy, true, robinHood, true
+            );
+            assertEquals(firstExpected, subSet);
+
+            subSet = setOfContacts.subSet(lucy, false, robinHood, false);
+            assertEquals(secondExpected, subSet);
         }
     }
 }
