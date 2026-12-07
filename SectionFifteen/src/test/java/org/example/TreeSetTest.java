@@ -793,6 +793,55 @@ public class TreeSetTest {
             tailSet = setOfContacts.tailSet(contact, true) ;
             assertEquals(expected, tailSet);
         }
+
+        @Test
+        public void testTailSetMethodWithOneArgumentAndFalseAsSecondArgument() {
+            SortedSet expected = new TreeSet<>(
+                List.of(
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    ),
+                    new Contact(
+                        "Robin",
+                        "",
+                        "Hood",
+                        "rhood@gmail.com",
+                        "3694418619"
+                    )
+                )
+            );
+            Contact contact = new Contact(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "lucy_vanpelt@example.com",
+                "3294201792"
+            );
+            // Tail set is inclusive by default
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+
+            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact, false) ;
+            assertEquals(expected, tailSet);
+        }
     }
 }
 // descendingSet, ascendingSet, headSet(non-inclusive), tailSet(inclusive)
