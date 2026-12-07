@@ -340,8 +340,8 @@ public class TreeSetTest {
                 is @oracle.com of Daffy in the set comes after the email of @google.com
                 of the argument passed in.
             */
-            Contact ceiling = fullSet.ceiling(daffy);
-            Contact floor = fullSet.floor(daffy);
+            Contact ceiling = fullSet.ceiling(getDaffy());
+            Contact floor = fullSet.floor(getDaffy());
 
             assertEquals(expectedCeiling, ceiling);
             assertEquals(expectedFloor, floor);
@@ -373,8 +373,8 @@ public class TreeSetTest {
             fullSet.addAll(getEmails());
             fullSet.addAll(getPhones());
 
-            Contact higher = fullSet.higher(daffy);
-            Contact lower = fullSet.lower(daffy);
+            Contact higher = fullSet.higher(getDaffy());
+            Contact lower = fullSet.lower(getDaffy());
 
             assertEquals(expectedCeiling, higher);
             assertEquals(expectedFloor, lower);
@@ -386,8 +386,8 @@ public class TreeSetTest {
             fullSet.addAll(getEmails());
             fullSet.addAll(getPhones());
 
-            Contact ceiling = fullSet.ceiling(daisy);
-            Contact floor = fullSet.floor(daisy);
+            Contact ceiling = fullSet.ceiling(getDaisy());
+            Contact floor = fullSet.floor(getDaisy());
         }
     }
 
