@@ -283,7 +283,7 @@ public class ContactData {
         return lucy;
     }
 
-    public static Contact geRobinHood() {
+    public static Contact getRobinHood() {
         return robinHood;
     }
 

@@ -20,38 +20,6 @@ public class TreeSetTest {
             .thenComparing(Contact::getEmail)
             .thenComparing(Contact::getPhoneNumber);
 
-    Contact lucy = new Contact(
-        "Lucy",
-        "",
-        "Van Pelt",
-        "lucy_vanpelt@example.com",
-        "3294201792"
-    );
-
-    Contact robinHood = new Contact(
-        "Robin",
-        "",
-        "Hood",
-        "rhood@gmail.com",
-        "3694418619"
-    );
-
-    Contact daffy = new Contact(
-        "Daffy",
-        "",
-        "Duck",
-        "daffy_duck@oracle.com",
-        "3694418619"
-    );
-
-    Contact daisy = new Contact(
-        "Daisy",
-        "",
-        "Duck",
-        "daisy_duck@example.com",
-        "5019262756"
-    );
-
     List<Contact> expectedEmails = new ArrayList<>(
         List.of(
             new Contact(
@@ -648,7 +616,7 @@ public class TreeSetTest {
             setOfContacts = new TreeSet<>(sortByAll);
             setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
-            SortedSet<Contact> subSet = setOfContacts.subSet(lucy, robinHood);
+            SortedSet<Contact> subSet = setOfContacts.subSet(getLucy(), getRobinHood());
             assertEquals(expected, subSet);
         }
 
@@ -727,11 +695,11 @@ public class TreeSetTest {
             setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
-                lucy, true, robinHood, true
+                getLucy(), true, getRobinHood(), true
             );
             assertEquals(firstExpected, subSet);
 
-            subSet = setOfContacts.subSet(lucy, false, robinHood, false);
+            subSet = setOfContacts.subSet(getLucy(), false, getRobinHood(), false);
             assertEquals(secondExpected, subSet);
         }
 
@@ -773,7 +741,7 @@ public class TreeSetTest {
             setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
-                lucy, true, robinHood, false
+                getLucy(), true, getRobinHood(), false
             );
 
             assertEquals(expected, subSet);
@@ -817,7 +785,7 @@ public class TreeSetTest {
             setOfContacts.addAll(getFullListOfContactsWithoutDuplicates());
 
             SortedSet<Contact> subSet = setOfContacts.subSet(
-                lucy, false, robinHood, true
+                getLucy(), false, getRobinHood(), true
             );
 
             assertEquals(expected, subSet);
