@@ -1080,4 +1080,28 @@ public class TreeSetTest {
             assertEquals(expected, subSet);
         }
     }
+
+    @Nested
+    @DisplayName("test tree set for ascending and descending returns")
+    class TestTreeSetForAscendingAndDescendingReturns {
+
+        @Test
+        public void testTreeSetAutomaticallySortsByAscendingOrder() {
+            fullListOfContacts.sort(sortByAll); // This is a List<Contact>
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContacts);
+
+            assertEquals(new TreeSet<>(fullListOfContacts), setOfContacts);
+        }
+
+        @Test
+        public void testTreeSetInDescendingOrder() {
+            fullListOfContacts.sort(sortByAll); // This is a List<Contact>
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContacts);
+
+            Collections.reverse(fullListOfContacts);
+            assertEquals(new TreeSet<>(fullListOfContacts), setOfContacts.descendingSet());
+        }
+    }
 }
