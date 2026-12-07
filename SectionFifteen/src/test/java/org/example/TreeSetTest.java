@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TreeSetTest {
 
+    NavigableSet<Contact> setOfContacts;
+
     Comparator<Contact> sortByName = Comparator.comparing(Contact::getFullName);
     Comparator<Contact> sortByAll =
         Comparator.comparing(Contact::getFullName)
@@ -682,7 +684,7 @@ public class TreeSetTest {
     }
 
     @Test
-    public void testHeadSetMethodWithOneArgumentAndFalseAsSecondArgument() {
+    public void testHeadSetMethodWithOneArgumentAndTrueAsSecondArgument() {
         SortedSet<Contact> expected = new TreeSet<>(
             List.of(
                 new Contact(
@@ -722,12 +724,75 @@ public class TreeSetTest {
             "lucy_vanpelt@example.com",
             "3294201792"
         );
-        NavigableSet<Contact> setOfContacts =
-            new TreeSet<>(sortByAll);
+        setOfContacts = new TreeSet<>(sortByAll);
         setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
 
         SortedSet<Contact> headSet = setOfContacts.headSet(contact, true);
         assertEquals(expected, headSet);
+    }
+
+    @Nested
+    @DisplayName("test tail set methods")
+    class TestTailSetMethods {
+
+        @Test
+        public void testTailSetMethodWithOneArgumentAndTrueAsSecondArgument() {
+            SortedSet expected = new TreeSet<>(
+                List.of(
+                    new Contact(
+                        "Lucy",
+                        "",
+                        "Van Pelt",
+                        "lucy_vanpelt@example.com",
+                        "3294201792"
+                    ),
+                    new Contact(
+                        "Maid",
+                        "",
+                        "Marion",
+                        "maid_marion@example.com",
+                        "4185438090"
+                    ),
+                    new Contact(
+                        "Mickey",
+                        "",
+                        "Mouse",
+                        "mckmouse@gmail.com",
+                        "4787973175"
+                    ),
+                    new Contact(
+                        "Minnie",
+                        "",
+                        "Mouse",
+                        "minnie@verizon.net",
+                        "2687635180"
+                    ),
+                    new Contact(
+                        "Robin",
+                        "",
+                        "Hood",
+                        "rhood@gmail.com",
+                        "3694418619"
+                    )
+                )
+            );
+            Contact contact = new Contact(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "lucy_vanpelt@example.com",
+                "3294201792"
+            );
+            // Tail set is inclusive by default
+            setOfContacts = new TreeSet<>(sortByAll);
+            setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+
+            SortedSet<Contact> tailSet = setOfContacts.tailSet(contact) ;
+            assertEquals(expected, tailSet);
+
+            tailSet = setOfContacts.tailSet(contact, true) ;
+            assertEquals(expected, tailSet);
+        }
     }
 }
 // descendingSet, ascendingSet, headSet(non-inclusive), tailSet(inclusive)
