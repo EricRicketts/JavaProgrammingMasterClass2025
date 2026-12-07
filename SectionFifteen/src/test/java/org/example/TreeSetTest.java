@@ -680,6 +680,55 @@ public class TreeSetTest {
             assertEquals(expected, headSet);
         }
     }
+
+    @Test
+    public void testHeadSetMethodWithOneArgumentAndFalseAsSecondArgument() {
+        SortedSet<Contact> expected = new TreeSet<>(
+            List.of(
+                new Contact(
+                    "Charlie",
+                    "",
+                    "Brown",
+                    "charlie_brown@example.com",
+                    "5875302271"
+                ),
+                new Contact(
+                    "Daffy",
+                    "",
+                    "Duck",
+                    "daffy_duck@google.com",
+                    "7702126011"
+                ),
+                new Contact(
+                    "Linus",
+                    "",
+                    "Van Pelt",
+                    "lvpelt2015@gmail.com",
+                    "4779623907"
+                ),
+                new Contact(
+                    "Lucy",
+                    "",
+                    "Van Pelt",
+                    "lucy_vanpelt@example.com",
+                    "3294201792"
+                )
+            )
+        );
+        Contact contact = new Contact(
+            "Lucy",
+            "",
+            "Van Pelt",
+            "lucy_vanpelt@example.com",
+            "3294201792"
+        );
+        NavigableSet<Contact> setOfContacts =
+            new TreeSet<>(sortByAll);
+        setOfContacts.addAll(fullListOfContactsWithoutDuplicates);
+
+        SortedSet<Contact> headSet = setOfContacts.headSet(contact, true);
+        assertEquals(expected, headSet);
+    }
 }
 // descendingSet, ascendingSet, headSet(non-inclusive), tailSet(inclusive)
 // subSet(first, second)
