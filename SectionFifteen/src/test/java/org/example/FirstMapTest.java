@@ -9,6 +9,7 @@ import java.util.*;
 
 import static org.example.ContactData.getFullListOfContacts;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class FirstMapTest {
 
@@ -145,6 +146,30 @@ public class FirstMapTest {
 
             assertEquals(expectedMap.get("Lucy Van Pelt"), expectedFirstContact);
             assertEquals(expectedMap.get("Charlie Brown"), expectedSecondContact);
+        }
+
+        @Test
+        public void testPrintOutAllMapKeysAndValues() {
+            String expectedString = """
+                Key: Lucy Van Pelt Value: Contact Name: Lucy Van Pelt; Email: lucy_vanpelt@example.com; Phone Number: (329) 420-1792
+                Key: Linus Van Pelt Value: Contact Name: Linus Van Pelt; Email: lvpelt2015@gmail.com; Phone Number: (477) 962-3907
+                Key: Minnie Mouse Value: Contact Name: Minnie Mouse; Email: minnie@verizon.net; Phone Number: (268) 763-5180
+                Key: Maid Marion Value: Contact Name: Maid Marion; Email: maid_marion@example.com; Phone Number: (418) 543-8090
+                Key: Charlie Brown Value: Contact Name: Charlie Brown; Email: charlie_brown@example.com; Phone Number: (587) 530-2271
+                Key: Robin Hood Value: Contact Name: Robin Hood; Email: rhood@gmail.com; Phone Number: (369) 441-8619
+                Key: Daffy Duck Value: Contact Name: Daffy Duck; Email: daffy_duck@google.com; Phone Number: (770) 212-6011
+                Key: Mickey Mouse Value: Contact Name: Mickey Mouse; Email: mickey_mouse@example.com; Phone Number: (587) 530-2271
+                """;
+            List<String> expectedStringList = Arrays.asList(expectedString.split("\n"));
+            StringBuilder stringBuilder = new StringBuilder();
+            expectedMap.forEach((k, v) -> {
+                stringBuilder.append("Key: ").append(k).append(" Value: ").append(v).append("\n");
+            });
+
+            for (int index = 0; index < expectedStringList.size(); index+=1) {
+                String currentString = expectedStringList.get(index);
+                assertTrue(stringBuilder.toString().contains(currentString));
+            }
         }
     }
 }
