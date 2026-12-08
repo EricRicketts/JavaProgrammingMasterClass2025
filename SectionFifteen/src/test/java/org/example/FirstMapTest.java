@@ -125,5 +125,26 @@ public class FirstMapTest {
             assertEquals(8, contacts.size());
             assertEquals(expectedMap, contacts);
         }
+
+        @Test
+        public void testGetContactsFromMap() {
+            Contact expectedFirstContact =  new Contact(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "lucy_vanpelt@example.com",
+                "3294201792"
+            );
+            Contact expectedSecondContact = new Contact(
+                "Charlie",
+                "",
+                "Brown",
+                "charlie_brown@example.com",
+                "5875302271"
+            );
+
+            assertEquals(expectedMap.get("Lucy Van Pelt"), expectedFirstContact);
+            assertEquals(expectedMap.get("Charlie Brown"), expectedSecondContact);
+        }
     }
 }
