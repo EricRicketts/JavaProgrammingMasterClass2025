@@ -8,94 +8,93 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 
 import static org.example.ContactData.getFullListOfContacts;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FirstMapTest {
 
-    @Nested
-    @DisplayName("test first map instance")
-    class TestFirstMapInstance {
-
-        Contact contactFirstDuplicate, contactSecondDuplicate, contactThirdDuplicate,
+    Contact contactFirstDuplicate, contactSecondDuplicate, contactThirdDuplicate,
         contactLastDuplicate;
 
-        private List<Contact> remainingContactsAfterMapConverstion = new ArrayList<>(
-            List.of(
-                new Contact(
-                    "Lucy",
-                    "",
-                    "Van Pelt",
-                    "lucy_vanpelt@example.com",
-                    "3294201792"
-                ),
-                new Contact(
-                    "Linus",
-                    "",
-                    "Van Pelt",
-                    "lvpelt2015@gmail.com",
-                    "4779623907"
-                ),
-                new Contact(
-                    "Minnie",
-                    "",
-                    "Mouse",
-                    "minnie@verizon.net",
-                    "2687635180"
-                ),
-                new Contact(
-                    "Maid",
-                    "",
-                    "Marion",
-                    "maid_marion@example.com",
-                    "4185438090"
-                ),
-                new Contact(
-                    "Charlie",
-                    "",
-                    "Brown",
-                    "charlie_brown@example.com",
-                    "5875302271"
-                ),
-                new Contact(
-                    "Robin",
-                    "",
-                    "Hood",
-                    "rhood@gmail.com",
-                    "3694418619"
-                ),
-                new Contact(
-                    "Daffy",
-                    "",
-                    "Duck",
-                    "daffy_duck@google.com",
-                    "7702126011"
-                ),
-                new Contact(
-                    "Mickey",
-                    "",
-                    "Mouse",
-                    "mickey_mouse@example.com",
-                    "5875302271"
-                )
+    private List<Contact> remainingContactsAfterMapConverstion = new ArrayList<>(
+        List.of(
+            new Contact(
+                "Lucy",
+                "",
+                "Van Pelt",
+                "lucy_vanpelt@example.com",
+                "3294201792"
+            ),
+            new Contact(
+                "Linus",
+                "",
+                "Van Pelt",
+                "lvpelt2015@gmail.com",
+                "4779623907"
+            ),
+            new Contact(
+                "Minnie",
+                "",
+                "Mouse",
+                "minnie@verizon.net",
+                "2687635180"
+            ),
+            new Contact(
+                "Maid",
+                "",
+                "Marion",
+                "maid_marion@example.com",
+                "4185438090"
+            ),
+            new Contact(
+                "Charlie",
+                "",
+                "Brown",
+                "charlie_brown@example.com",
+                "5875302271"
+            ),
+            new Contact(
+                "Robin",
+                "",
+                "Hood",
+                "rhood@gmail.com",
+                "3694418619"
+            ),
+            new Contact(
+                "Daffy",
+                "",
+                "Duck",
+                "daffy_duck@google.com",
+                "7702126011"
+            ),
+            new Contact(
+                "Mickey",
+                "",
+                "Mouse",
+                "mickey_mouse@example.com",
+                "5875302271"
             )
-        );
+        )
+    );
 
-        private Map<String, Contact> expectedMap = new HashMap<>();
+    private Map<String, Contact> expectedMap = new HashMap<>();
 
-        @BeforeEach
-        public void setUp() {
-            contactFirstDuplicate = getFullListOfContacts().getFirst();
-            contactSecondDuplicate = getFullListOfContacts().get(1);
-            contactThirdDuplicate = getFullListOfContacts().get(2);
-            contactLastDuplicate = getFullListOfContacts().getLast();
+    @BeforeEach
+    public void setUp() {
+        contactFirstDuplicate = getFullListOfContacts().getFirst();
+        contactSecondDuplicate = getFullListOfContacts().get(1);
+        contactThirdDuplicate = getFullListOfContacts().get(2);
+        contactLastDuplicate = getFullListOfContacts().getLast();
 
-            for(int index = 0; index < remainingContactsAfterMapConverstion.size(); index+=1) {
-                Contact currentContact = remainingContactsAfterMapConverstion.get(index);
-                String name = currentContact.getFullName();
-                expectedMap.put(name, currentContact);
-            }
+        for (int index = 0; index < remainingContactsAfterMapConverstion.size(); index += 1) {
+            Contact currentContact = remainingContactsAfterMapConverstion.get(index);
+            String name = currentContact.getFullName();
+            expectedMap.put(name, currentContact);
         }
+    }
+
+    @Nested
+    @DisplayName("test basic Map functionality")
+    class TestBasicMapFunctionality {
 
         @Test
         public void testGetInitialMapOfAllContacts() {
@@ -129,7 +128,7 @@ public class FirstMapTest {
 
         @Test
         public void testGetContactsFromMap() {
-            Contact expectedFirstContact =  new Contact(
+            Contact expectedFirstContact = new Contact(
                 "Lucy",
                 "",
                 "Van Pelt",
@@ -166,9 +165,95 @@ public class FirstMapTest {
                 stringBuilder.append("Key: ").append(k).append(" Value: ").append(v).append("\n");
             });
 
-            for (int index = 0; index < expectedStringList.size(); index+=1) {
+            for (int index = 0; index < expectedStringList.size(); index += 1) {
                 String currentString = expectedStringList.get(index);
                 assertTrue(stringBuilder.toString().contains(currentString));
+            }
+        }
+    }
+
+    @Nested
+    @DisplayName("test compute methods on Maps")
+    class TestComputeMethodsOnMap {
+
+        @Test
+        public void testComputeMethodOnMapsUpdateKey() {
+            // The compute method used to update the key on a map element.
+
+            assertEquals(8, expectedMap.size());
+            Contact oldContact = expectedMap.get("Charlie Brown");
+            expectedMap.compute("CHARLIE BROWN", (k, v) -> oldContact);
+
+            assertEquals(9, expectedMap.size());
+            Contact contact = expectedMap.get("CHARLIE BROWN");
+            assertEquals("Charlie Brown", contact.getFullName());
+            assertEquals("charlie_brown@example.com", contact.getEmail());
+        }
+
+        @Test
+        public void testComputeMethodIfPresentReturnsNull() {
+
+            Contact presentContact = expectedMap.computeIfPresent(
+                "Buster Douglas",
+                (k, v) -> {
+                    v.setEmail("buster_douglas@verizon.net");
+                    return v;
+                });
+
+            assertNull(presentContact);
+        }
+
+        @Test
+        public void testComputeMethodIfPresentReturnsValue() {
+            assertEquals(8, expectedMap.size());
+            Contact presentContact =
+                expectedMap.computeIfPresent("Robin Hood", (k, v) -> {
+                    v.setEmail("robin_hood@aws1234.com");
+                    v.setPhoneNumber("3694418620");
+
+                    return v;
+                });
+
+            assertEquals(8, expectedMap.size());
+            assertEquals("robin_hood@aws1234.com", presentContact.getEmail());
+            assertEquals("(369) 441-8620", presentContact.getPhoneNumber());
+            assertEquals(expectedMap.get("Robin Hood"), presentContact);
+        }
+    }
+
+    @Nested
+    @DisplayName("test replace methods on map")
+    class TestReplaceMethodsOnMap {
+
+        @Test
+        public void testReplaceKeyOnSingleEntry() {
+            // In order to change a key in Java one must first delete the current entry
+            // and then put a new entry into the Map with a different key.
+            assertEquals(8, expectedMap.size());
+            Contact minnieMouse = expectedMap.remove("Minnie Mouse");
+
+            assertEquals(7, expectedMap.size());
+            expectedMap.put("Maxie Mouse", minnieMouse);
+
+            assertEquals(8, expectedMap.size());
+            assertEquals(minnieMouse, expectedMap.get("Maxie Mouse"));
+        }
+
+        @Test
+        public void testReplaceAllOnCurrentMap() {
+            assertEquals(8, expectedMap.size());
+            for (Map.Entry<String, Contact> entry : expectedMap.entrySet()) {
+                assertEquals("", entry.getValue().getMiddleName());
+            }
+            expectedMap.replaceAll((k, v) -> {
+                v.setMiddleName("FooBar");
+
+                return v;
+            });
+
+            assertEquals(8, expectedMap.size());
+            for (Map.Entry<String, Contact> entry : expectedMap.entrySet()) {
+                assertEquals("FooBar", entry.getValue().getMiddleName());
             }
         }
     }
