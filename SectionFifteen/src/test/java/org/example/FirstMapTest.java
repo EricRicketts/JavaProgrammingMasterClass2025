@@ -257,4 +257,33 @@ public class FirstMapTest {
             }
         }
     }
+
+    @Nested
+    @DisplayName("test keySet, values and entrySet")
+    class TestKeySetValuesAndEntrySet {
+
+        @Test
+        public void testGetKeySetFromContacts() {
+            Set<String> expectedKeys = new HashSet<>(
+                Arrays.asList(
+                    "Lucy Van Pelt",
+                    "Linus Van Pelt",
+                    "Minnie Mouse",
+                    "Maid Marion",
+                    "Charlie Brown",
+                    "Mickey Mouse",
+                    "Robin Hood",
+                    "Daffy Duck"
+                )
+            );
+
+            for (int index = 0; index < remainingContactsAfterMapConverstion.size(); index+=1) {
+                Contact contact = remainingContactsAfterMapConverstion.get(index);
+                String contactName = contact.getFullName();
+                expectedMap.put(contactName, contact);
+            }
+            Set<String> mapKeys = expectedMap.keySet();
+            assertEquals(expectedKeys, mapKeys);
+        }
+    }
 }
