@@ -289,5 +289,65 @@ public class FirstMapTest {
             Set<String> mapKeys = expectedMap.keySet();
             assertEquals(expectedKeys, mapKeys);
         }
+
+        @Test
+        public void testGetValuesSetFromContacts() {
+            Set<Contact> expectedValues = new HashSet<>(
+                Arrays.asList(
+                    remainingContactsAfterMapConverstion.get(0),
+                    remainingContactsAfterMapConverstion.get(1),
+                    remainingContactsAfterMapConverstion.get(2),
+                    remainingContactsAfterMapConverstion.get(3),
+                    remainingContactsAfterMapConverstion.get(4),
+                    remainingContactsAfterMapConverstion.get(5),
+                    remainingContactsAfterMapConverstion.get(6),
+                    remainingContactsAfterMapConverstion.get(7)
+                )
+            );
+
+            Collection<Contact> mapValuesCollection = expectedMap.values();
+            assertEquals(expectedValues, new HashSet<>(mapValuesCollection));
+        }
+
+        @Test
+        public void testGetEntrySetFromContacts() {
+            Set<Map.Entry<String, Contact>> expectedEntrySet = Set.of(
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(0).getFullName(),
+                    remainingContactsAfterMapConverstion.get(0)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(1).getFullName(),
+                    remainingContactsAfterMapConverstion.get(1)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(2).getFullName(),
+                    remainingContactsAfterMapConverstion.get(2)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(3).getFullName(),
+                    remainingContactsAfterMapConverstion.get(3)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(4).getFullName(),
+                    remainingContactsAfterMapConverstion.get(4)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(5).getFullName(),
+                    remainingContactsAfterMapConverstion.get(5)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(6).getFullName(),
+                    remainingContactsAfterMapConverstion.get(6)
+                ),
+                Map.entry(
+                    remainingContactsAfterMapConverstion.get(7).getFullName(),
+                    remainingContactsAfterMapConverstion.get(7)
+                )
+            );
+
+            Set<Map.Entry<String, Contact>> entrySet = expectedMap.entrySet();
+            assertEquals(expectedEntrySet, entrySet);
+        }
     }
 }
