@@ -262,6 +262,15 @@ public class FirstMapTest {
     @DisplayName("test keySet, values and entrySet")
     class TestKeySetValuesAndEntrySet {
 
+        @BeforeEach
+        public void setUp() {
+            for (int index = 0; index < remainingContactsAfterMapConverstion.size(); index+=1) {
+                Contact contact = remainingContactsAfterMapConverstion.get(index);
+                String contactName = contact.getFullName();
+                expectedMap.put(contactName, contact);
+            }
+        }
+
         @Test
         public void testGetKeySetFromContacts() {
             Set<String> expectedKeys = new HashSet<>(
@@ -277,11 +286,6 @@ public class FirstMapTest {
                 )
             );
 
-            for (int index = 0; index < remainingContactsAfterMapConverstion.size(); index+=1) {
-                Contact contact = remainingContactsAfterMapConverstion.get(index);
-                String contactName = contact.getFullName();
-                expectedMap.put(contactName, contact);
-            }
             Set<String> mapKeys = expectedMap.keySet();
             assertEquals(expectedKeys, mapKeys);
         }
