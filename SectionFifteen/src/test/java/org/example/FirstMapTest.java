@@ -400,6 +400,26 @@ public class FirstMapTest {
             assertEquals(7, copyOfKeys.size());
             assertEquals(8, expectedMap.size());
         }
+
+        @Test
+        public void testRemoveMoreThanOneItemFromKeySet() {
+            assertEquals(8, keys.size());
+            assertEquals(8, expectedMap.size());
+
+            keys.removeAll(List.of("Daffy Duck", "Charlie Brown", "Maid Marion"));
+            assertEquals(5, keys.size());
+            assertEquals(5, expectedMap.size());
+        }
+
+        @Test
+        public void testRetainItemsFromTheKeySet() {
+            assertEquals(8, keys.size());
+            assertEquals(8, expectedMap.size());
+
+            keys.retainAll(List.of("Minnie Mouse", "Lucy Van Pelt"));
+            assertEquals(2, keys.size());
+            assertEquals(2, expectedMap.size());
+        }
     }
 }
 // containsKey and pass keyset to tree set to alphabatize then remove from the tree set
