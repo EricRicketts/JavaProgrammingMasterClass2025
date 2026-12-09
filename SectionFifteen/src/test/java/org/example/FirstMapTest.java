@@ -12,6 +12,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class FirstMapTest {
 
+        private void populateMap(List<Contact> list, Map<String, Contact> map) {
+            for (int index = 0; index < list.size(); index+=1) {
+                Contact contact = list.get(index);
+                String contactName = contact.getFullName();
+                map.put(contactName, contact);
+            }
+        }
     Contact contactFirstDuplicate, contactSecondDuplicate, contactThirdDuplicate,
         contactLastDuplicate;
 
@@ -262,13 +269,10 @@ public class FirstMapTest {
     @DisplayName("test keySet, values and entrySet")
     class TestKeySetValuesAndEntrySet {
 
+
         @BeforeEach
         public void setUp() {
-            for (int index = 0; index < remainingContactsAfterMapConverstion.size(); index+=1) {
-                Contact contact = remainingContactsAfterMapConverstion.get(index);
-                String contactName = contact.getFullName();
-                expectedMap.put(contactName, contact);
-            }
+            populateMap(remainingContactsAfterMapConverstion, expectedMap);
         }
 
         @Test
@@ -350,4 +354,52 @@ public class FirstMapTest {
             assertEquals(expectedEntrySet, entrySet);
         }
     }
+
+    @Nested
+    @DisplayName("test additional methods on keySet")
+    class TestAdditionalMethodsOnKeySet {
+
+        Set<String> keys, copyOfKeys;
+
+        @BeforeEach
+        public void setUp() {
+            populateMap(remainingContactsAfterMapConverstion, expectedMap);
+            keys = expectedMap.keySet();
+            copyOfKeys = new TreeSet<>(keys);
+        }
+
+        @Test
+        public void testFindingAKeyWithinASetOfKeys() {
+            assertTrue(keys.contains("Charlie Brown"));
+            assertFalse(keys.contains("Fred Smith"));
+        }
+
+        @Test
+        public void testRemoveAKeyFromAKeySet() {
+            assertTrue(keys.contains("Daffy Duck"));
+            assertEquals(8, keys.size());
+            assertEquals(8, expectedMap.size());
+
+            // Removing a key from a keySet also removes the key from the
+            // Map backing the keySet, this makes sense as a Map consists
+            // of a key value pair.
+            keys.remove("Daffy Duck");
+            assertFalse(keys.contains("Daffy Duck"));
+            assertEquals(7, keys.size());
+            assertEquals(7, expectedMap.size());
+        }
+
+        @Test
+        public void testRemoveFromCopyOfKeysDoesNotRemoveFromMapBackingTheKeys() {
+            assertTrue(copyOfKeys.contains("Daffy Duck"));
+            assertEquals(8, copyOfKeys.size());
+            assertEquals(8, expectedMap.size());
+
+            copyOfKeys.remove("Daffy Duck");
+            assertFalse(copyOfKeys.contains("Daffy Duck"));
+            assertEquals(7, copyOfKeys.size());
+            assertEquals(8, expectedMap.size());
+        }
+    }
 }
+// containsKey and pass keyset to tree set to alphabatize then remove from the tree set
