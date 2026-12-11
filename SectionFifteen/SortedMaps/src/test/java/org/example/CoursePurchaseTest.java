@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -15,7 +16,12 @@ public class CoursePurchaseTest {
 
     @BeforeEach
     public void setUp() {
-        coursePurchase = new CoursePurchase("ALG_1", 1, new BigDecimal("20.995"));
+        coursePurchase = new CoursePurchase(
+            "ALG_1",
+            1,
+            new BigDecimal("20.995"),
+            2027,
+            147);
     }
 
     @Nested
@@ -35,6 +41,11 @@ public class CoursePurchaseTest {
         @Test
         public void testCoursePurchaseSubjectIdGetter() {
             assertEquals(new BigDecimal("21.00"), coursePurchase.price());
+        }
+
+        @Test
+        public void testCoursePurchasePurchaseDate() {
+            assertEquals(LocalDate.parse("2027-05-27"), coursePurchase.purchaseDate());
         }
     }
 
