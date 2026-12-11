@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class StudentTest {
 
-    private Student student;
+    private Student student, secondStudent;
     private Course firstCourse, secondCourse, thirdCourse;
 
     @BeforeEach
@@ -19,6 +19,7 @@ public class StudentTest {
 
         Student.lastId = 1;
         student =  new Student("Fred Smith", new ArrayList<>(List.of(firstCourse, secondCourse)));
+        secondStudent = new Student("Patty Smith", firstCourse);
     }
 
     @Nested
@@ -33,6 +34,16 @@ public class StudentTest {
         @Test
         public void testStudentIdGetter() {
             assertEquals(1, student.getId());
+        }
+
+        @Test
+        public void testSecondStudentNameGetter() {
+            assertEquals("Patty Smith", secondStudent.getName());
+        }
+
+        @Test
+        public void testSecondStudentIdGetter() {
+            assertEquals(2, secondStudent.getId());
         }
     }
 
