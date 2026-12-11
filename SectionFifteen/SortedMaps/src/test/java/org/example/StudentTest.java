@@ -1,9 +1,6 @@
 package org.example;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -13,6 +10,7 @@ public class StudentTest {
 
     @BeforeEach
     public void setUp() {
+        Student.lastId = 1;
         student =  new Student("Fred Smith");
     }
 
@@ -23,6 +21,11 @@ public class StudentTest {
         @Test
         public void testStudentNameGetter() {
             assertEquals("Fred Smith", student.getName());
+        }
+
+        @Test
+        public void testStudentIdGetter() {
+            assertEquals(1, student.getId());
         }
     }
 }

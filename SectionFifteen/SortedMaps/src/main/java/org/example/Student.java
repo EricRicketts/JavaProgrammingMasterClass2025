@@ -11,9 +11,14 @@ public class Student {
 
     public Student(String name) {
         this.name = name;
+        this.id = lastId++;
     }
 
     public String getName() {
         return name;
+    }
+
+    public int getId() {
+        return id;
     }
 }
