@@ -13,7 +13,7 @@ public class CoursePurchaseTest {
 
     @BeforeEach
     public void setUp() {
-        coursePurchase = new CoursePurchase("ALG_1", 1);
+        coursePurchase = new CoursePurchase("ALG_1", 1, "Mathematics");
     }
 
     @Nested
@@ -28,6 +28,11 @@ public class CoursePurchaseTest {
         @Test
         public void testCoursePurchaseStudentIdGetter() {
             assertEquals(1, coursePurchase.studentId());
+        }
+
+        @Test
+        public void testCoursePurchaseSubjectIdGetter() {
+            assertEquals("Mathematics", coursePurchase.subject());
         }
     }
 
