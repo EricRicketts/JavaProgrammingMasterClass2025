@@ -63,5 +63,10 @@ public class StudentTest {
             assertEquals(expected, student.toString());
         }
 
+        @Test
+        public void testSecondStudentToString() {
+            String expected = "[2] : Early British Literature";
+            assertEquals(expected, secondStudent.toString());
+        }
     }
 }
