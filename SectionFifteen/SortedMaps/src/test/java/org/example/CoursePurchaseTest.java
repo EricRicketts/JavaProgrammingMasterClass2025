@@ -5,6 +5,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CoursePurchaseTest {
@@ -13,7 +15,7 @@ public class CoursePurchaseTest {
 
     @BeforeEach
     public void setUp() {
-        coursePurchase = new CoursePurchase("ALG_1", 1, "Mathematics");
+        coursePurchase = new CoursePurchase("ALG_1", 1, new BigDecimal("20.995"));
     }
 
     @Nested
@@ -32,7 +34,7 @@ public class CoursePurchaseTest {
 
         @Test
         public void testCoursePurchaseSubjectIdGetter() {
-            assertEquals("Mathematics", coursePurchase.subject());
+            assertEquals(new BigDecimal("21.00"), coursePurchase.price());
         }
     }
 
