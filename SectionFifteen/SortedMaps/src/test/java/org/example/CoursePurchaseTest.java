@@ -42,11 +42,15 @@ public class CoursePurchaseTest {
         public void testCoursePurchaseSubjectIdGetter() {
             assertEquals(new BigDecimal("21.00"), coursePurchase.price());
         }
+    }
+
+    @Nested
+    @DisplayName("test CoursePurchase Date")
+    class TestCoursePurchaseDate {
 
         @Test
         public void testCoursePurchasePurchaseDate() {
             assertEquals(LocalDate.parse("2027-05-27"), coursePurchase.purchaseDate());
         }
     }
-
 }
