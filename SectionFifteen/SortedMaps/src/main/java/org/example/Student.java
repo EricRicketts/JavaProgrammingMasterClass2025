@@ -33,6 +33,10 @@ public class Student {
         courseList.add(course);
     }
 
+    public List<Course> getCourses() {
+        return new ArrayList<>(courseList);
+    }
+
     @Override
     public String toString() {
         String[] courseNames = new String[courseList.size()];

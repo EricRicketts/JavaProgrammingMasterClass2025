@@ -10,12 +10,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class StudentTest {
 
     private Student student, secondStudent;
-    private Course firstCourse, secondCourse, thirdCourse;
+    private Course firstCourse, secondCourse, thirdCourse, fourthCourse;
 
     @BeforeEach
     public void setUp() {
-        Course firstCourse = new Course("ENG_1", "Early British Literature", "English");
-        Course secondCourse = new Course("ALG_2", "Algebra Two", "Mathematics");
+        firstCourse = new Course("ENG_1", "Early British Literature", "English");
+        secondCourse = new Course("ALG_2", "Algebra Two", "Mathematics");
+        thirdCourse = new Course("CHEM_2", "Chemistry Two", "Chemistry");
+        fourthCourse = new Course("HIST_2", "American History Two", "History");
 
         Student.lastId = 1;
         student =  new Student("Fred Smith", new ArrayList<>(List.of(firstCourse, secondCourse)));
@@ -67,6 +69,28 @@ public class StudentTest {
         public void testSecondStudentToString() {
             String expected = "[2] : Early British Literature";
             assertEquals(expected, secondStudent.toString());
+        }
+    }
+
+    @Nested
+    @DisplayName("test add course")
+    class TestAddCourse {
+
+        @Test
+        public void testAddingOneCourse() {
+            assertEquals(2, student.getCourses().size());
+            student.addCourse(thirdCourse);
+
+            assertEquals(3, student.getCourses().size());
+        }
+
+        @Test
+        public void testAddingTwoCourses() {
+            assertEquals(2, student.getCourses().size());
+            student.addCourse(thirdCourse);
+            student.addCourse(fourthCourse);
+
+            assertEquals(4, student.getCourses().size());
         }
     }
 }
