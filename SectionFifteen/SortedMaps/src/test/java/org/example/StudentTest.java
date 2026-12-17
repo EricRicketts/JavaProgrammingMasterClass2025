@@ -73,8 +73,8 @@ public class StudentTest {
     }
 
     @Nested
-    @DisplayName("test add course")
-    class TestAddCourse {
+    @DisplayName("test add and remove course")
+    class TestAddAndRemoveCourse {
 
         @Test
         public void testAddingOneCourse() {
@@ -91,6 +91,19 @@ public class StudentTest {
             student.addCourse(fourthCourse);
 
             assertEquals(4, student.getCourses().size());
+        }
+
+        @Test
+        public void testRemoveACourse() {
+            assertEquals(2, student.getCourses().size());
+            student.addCourse(thirdCourse);
+            student.addCourse(fourthCourse);
+
+            assertEquals(4, student.getCourses().size());
+            Course course = new Course("ALG_2", "Algebra Two", "Mathematics");
+
+            student.removeCourse(course);
+            assertEquals(3, student.getCourses().size());
         }
     }
 }
