@@ -128,4 +128,32 @@ public class CourseAndStudentTest {
             assertEquals(expectedPurchase, lastPurchase.getValue());
         }
     }
+
+    @Test
+    public void testFirstEntryAfterDescendingOrder() {
+        CoursePurchase expectedPurchase = new CoursePurchase(
+            "js101",
+            5,
+            new BigDecimal("119.99"),
+            2026,
+            6);
+        Map.Entry<String, CoursePurchase> firstEntryReversedPurchases = purchases.reversed().firstEntry();
+
+        assertEquals("js101_5", firstEntryReversedPurchases.getKey());
+        assertEquals(expectedPurchase, firstEntryReversedPurchases.getValue());
+    }
+
+    @Test
+    public void testLastEntryAfterDescendingOrder() {
+        CoursePurchase expectedPurchase = new CoursePurchase(
+            "jmc101",
+            1,
+            new BigDecimal("129.99"),
+            2026,
+            1);
+        Map.Entry<String, CoursePurchase> lastEntryReversedPurchases = purchases.reversed().lastEntry();
+
+        assertEquals("jmc101_1", lastEntryReversedPurchases.getKey());
+        assertEquals(expectedPurchase, lastEntryReversedPurchases.getValue());
+    }
 }
