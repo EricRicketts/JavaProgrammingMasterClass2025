@@ -2,7 +2,7 @@ package org.example;
 
 public class BaseClass {
 
-    public String recommendedMethod() {
+    public final String recommendedMethod() {
         StringBuilder sb = new StringBuilder();
         sb.append("[BaseClass.recommendedMethod]: Best Way to Do it\n");
         sb.append(optionalMethod());
@@ -17,5 +17,28 @@ public class BaseClass {
 
     private String mandatoryMethod() {
         return "[BaseClass.mandatoryMethod]: NON-NEGOTIABLE\n";
+    }
+
+    public static String recommendedStatic() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[BaseClass.recommendedStatic]: Best way to do it\n");
+        sb.append(optionalStatic());
+        sb.append(mandatoryStatic());
+
+        return sb.toString();
+    }
+
+    protected static String optionalStatic() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[BaseClass.optionalStatic]: Optional\n");
+
+        return sb.toString();
+    }
+
+    protected static String mandatoryStatic() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[BaseClass.mandatoryStatic]: Mandatory\n");
+
+        return sb.toString();
     }
 }
