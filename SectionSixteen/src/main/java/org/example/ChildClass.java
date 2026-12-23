@@ -10,4 +10,12 @@ public class ChildClass extends BaseClass {
 
         return sb.toString();
     }
+
+    public static String recommendedStatic() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[Child.recommendedStatic]: Best way to do it\n");
+        sb.append(optionalStatic());
+
+        return sb.toString();
+    }
 }

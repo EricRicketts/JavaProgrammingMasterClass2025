@@ -24,6 +24,11 @@ public class BaseAndChildClassTest {
         [BaseClass.optionalStatic]: Optional
         [BaseClass.mandatoryStatic]: Mandatory
         """;
+
+    private String expectedStaticChild = """
+        [Child.recommendedStatic]: Best way to do it
+        [BaseClass.optionalStatic]: Optional
+        """;
     BaseClass parent, childReferredToAsBase;
     ChildClass child;
 
@@ -67,7 +72,12 @@ public class BaseAndChildClassTest {
 
         @Test
         public void testRecommendedStaticMethodOnChild() {
-            assertEquals(expectedStatic, child.recommendedStatic());
+            assertEquals(expectedStaticChild, child.recommendedStatic());
+        }
+
+        @Test
+        public void testRecommendedStaticMethodOnkReferredChild() {
+            assertEquals(expectedStatic, childReferredToAsBase.recommendedStatic());
         }
 
         @Test

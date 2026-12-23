@@ -35,7 +35,7 @@ public class BaseClass {
         return sb.toString();
     }
 
-    protected static String mandatoryStatic() {
+    private static String mandatoryStatic() {
         StringBuilder sb = new StringBuilder();
         sb.append("[BaseClass.mandatoryStatic]: Mandatory\n");
 
