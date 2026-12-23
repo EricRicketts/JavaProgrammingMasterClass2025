@@ -6,6 +6,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class BaseAndChildClassTest {
 
+
+    private static String doAnotherXYZ(final String x, int y) {
+        //  Because the method parameter x is final, it cannot be assigned any values in the body of the method.
+        //  The value for the final method parameter takes place when the parameter is given a value in the
+        //  method call.
+        final String c = x + y;
+
+        return "c = " + c;
+    }
+
+    private static String doXYZ(String x, int y) {
+        // Because local variable c is declared to be final, no reassignment can take place after the
+        // initial assignment.  When attempting to do so, a compile error will result.
+        final String c = x + y;
+
+        return "c = " + c;
+    }
+
     private String expectedBase = """
         [BaseClass.recommendedMethod]: Best Way to Do it
         [BaseClass.optionalMethod]: Customize Optional Method
@@ -117,6 +135,27 @@ public class BaseAndChildClassTest {
         @Test
         public void testChildClassCallsStaticMethod() {
             assertEquals(expectedStaticChild, ChildClass.recommendedStatic());
+        }
+    }
+
+    @Nested
+    @DisplayName("test method with a final local variable")
+    class TestMethodWithFinalLocalVariable {
+
+        @Test
+        public void testMethodWithFinalLocalVariable() {
+            String expected = "c = This is all I have to say about Section 16";
+            String parameter = "This is all I have to say about Section ";
+
+            assertEquals(expected, doXYZ(parameter, 16));
+        }
+
+        @Test
+        public void testMethodWithFinalMethodParameter() {
+            String expected = "c = I am doing Section 16";
+            String parameter = "I am doing Section ";
+
+            assertEquals(expected, doAnotherXYZ(parameter, 16));
         }
     }
 }

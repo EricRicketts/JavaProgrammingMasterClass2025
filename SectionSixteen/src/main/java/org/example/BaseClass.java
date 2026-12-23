@@ -19,6 +19,10 @@ public class BaseClass {
         return "[BaseClass.mandatoryMethod]: NON-NEGOTIABLE\n";
     }
 
+    /*
+        Note if I make the method below final -> public final static String recommendedStatic(), then
+        ChildClass cannot override the method.
+    */
     public static String recommendedStatic() {
         StringBuilder sb = new StringBuilder();
         sb.append("[BaseClass.recommendedStatic]: Best way to do it\n");
