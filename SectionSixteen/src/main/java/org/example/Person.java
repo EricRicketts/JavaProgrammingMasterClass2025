@@ -7,20 +7,26 @@ public class Person {
     private String name, dateOfBirth;
     private Person[] kids;
 
+    public Person(String name, String dateOfBirth, Person[] kids) {
+        this.name = name;
+        this.dateOfBirth = dateOfBirth;
+        this.kids = kids;
+    }
+
+    public Person(String name, String dateOfBirth) {
+        this(name, dateOfBirth, null);
+    }
+
+    public Person() {
+
+    }
+
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getDateOfBirth() {
         return dateOfBirth;
-    }
-
-    public void setDateOfBirth(String dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
     }
 
     public Person[] getKids() {
