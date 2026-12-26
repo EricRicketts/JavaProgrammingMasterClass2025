@@ -33,4 +33,21 @@ public class BankAccountTest {
         }
     }
 
+    @Nested
+    @DisplayName("test make deposits and withdraws")
+    class TestMakeDepositsAndWithdraws {
+
+        @Test
+        public void testMakeADeposit() {
+            bankAccount.deposit(new BigDecimal("54.136"));
+            assertEquals(new BigDecimal("154.14"), bankAccount.getBalance());
+        }
+
+        @Test
+        public void testMakeAWithdraw() {
+            bankAccount.withdraw(new BigDecimal("54.136"));
+            assertEquals(new BigDecimal("45.86"), bankAccount.getBalance());
+        }
+    }
+
 }
