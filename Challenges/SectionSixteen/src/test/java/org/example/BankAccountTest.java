@@ -7,8 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BankAccountTest {
 
@@ -100,6 +99,24 @@ public class BankAccountTest {
             );
 
             assertEquals("Withdraw amounts cannot exceed current balance", exception.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("test cannot change bank account type")
+    class TestCannotChangeBankAccountType {
+
+        @Test
+        public void testCannotChangeBankAccountType() {
+            BankAccountType expectedBankAccountType = BankAccountType.CHECKING;
+            BankAccountType currentBankAccountType = bankAccount.getBankAccountType();
+            assertEquals(expectedBankAccountType, currentBankAccountType);
+
+            // Changing the reference variable currentBankAccountType will not change
+            // the bankAccountType field in the object because the field is final in the class.
+            currentBankAccountType = BankAccountType.SAVINGS;
+            assertNotEquals(currentBankAccountType, bankAccount.getBankAccountType());
+            assertEquals(expectedBankAccountType, bankAccount.getBankAccountType());
         }
     }
 }
