@@ -25,6 +25,9 @@ public class BankAccount {
         if (depositAmount.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Deposits must be greater than or equal to zero");
         }
+        if (depositAmount.compareTo(new BigDecimal("10000")) > 0) {
+            throw new IllegalArgumentException("Deposits cannot be greater than 10_000");
+        }
         BigDecimal scaledDepositAmount = depositAmount.setScale(2, RoundingMode.HALF_UP);
         this.balance = this.balance.add(scaledDepositAmount);
     }

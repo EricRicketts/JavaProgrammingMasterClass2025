@@ -64,6 +64,16 @@ public class BankAccountTest {
 
             assertEquals("Deposits must be greater than or equal to zero", exception.getMessage());
         }
+
+        @Test
+        public void testExceptionForDepositGreaterThanTenThousand() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> { bankAccount.deposit(new BigDecimal("10000.01")); }
+            );
+
+            assertEquals("Deposits cannot be greater than 10_000", exception.getMessage());
+        }
     }
 
 }
