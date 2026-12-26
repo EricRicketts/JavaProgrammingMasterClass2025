@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class BankAccountTest {
 
@@ -47,6 +48,21 @@ public class BankAccountTest {
         public void testMakeAWithdraw() {
             bankAccount.withdraw(new BigDecimal("54.136"));
             assertEquals(new BigDecimal("45.86"), bankAccount.getBalance());
+        }
+    }
+
+    @Nested
+    @DisplayName("test exceptions for negative deposits or exceeding 10_000")
+    class TestDepositExceptions {
+
+        @Test
+        public void testExceptionForNegativeDeposit() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> { bankAccount.deposit(new BigDecimal("-0.01")); }
+            );
+
+            assertEquals("Deposits must be greater than or equal to zero", exception.getMessage());
         }
     }
 
