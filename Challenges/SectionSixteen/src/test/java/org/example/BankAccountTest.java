@@ -76,4 +76,30 @@ public class BankAccountTest {
         }
     }
 
+    @Nested
+    @DisplayName("test negative withdraws or too large a withdraw")
+    class TestNegativeOrExcessiveWithdraw {
+
+        @Test
+        public void testExceptionForNegativeWithdraw() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> { bankAccount.withdraw(new BigDecimal("-0.01")); }
+            );
+
+            assertEquals("Withdraws must be greater than or equal to zero", exception.getMessage());
+        }
+
+        @Test
+        public void testExceptionForExcessiveWithdraw() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> {
+                    bankAccount.withdraw(new BigDecimal("100.01"));
+                }
+            );
+
+            assertEquals("Withdraw amounts cannot exceed current balance", exception.getMessage());
+        }
+    }
 }
