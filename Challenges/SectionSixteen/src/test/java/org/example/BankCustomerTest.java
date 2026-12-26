@@ -43,7 +43,10 @@ public class BankCustomerTest {
 
         @Test
         public void testBankCustomerAccountsGetter() {
-
+            List<BankAccount> expectedBankAccounts = List.of(
+                firstAccount, secondAccount
+            );
+            assertEquals(expectedBankAccounts, bankCustomer.getAccounts());
         }
     }
 }

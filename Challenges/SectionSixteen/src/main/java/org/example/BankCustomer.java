@@ -34,4 +34,18 @@ public class BankCustomer {
     private Integer checkForNegativeId(Integer id) {
         return id < 0 ? 0 : id;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        BankCustomer that = (BankCustomer) o;
+        return Objects.equals(getName(), that.getName()) &&
+            Objects.equals(getId(), that.getId()) &&
+            Objects.equals(getAccounts(), that.getAccounts());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getName(), getId(), getAccounts());
+    }
 }
