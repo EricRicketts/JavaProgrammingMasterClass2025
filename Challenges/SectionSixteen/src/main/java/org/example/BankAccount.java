@@ -22,9 +22,7 @@ public class BankAccount {
     }
 
     public void deposit(BigDecimal depositAmount) {
-        if (depositAmount.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Deposits must be greater than or equal to zero");
-        }
+        checkSignOfDepositOrWithraw(depositAmount);
         if (depositAmount.compareTo(new BigDecimal("10000")) > 0) {
             throw new IllegalArgumentException("Deposits cannot be greater than 10_000");
         }
@@ -33,14 +31,18 @@ public class BankAccount {
     }
 
     public void withdraw(BigDecimal withdrawAmount) {
-        if (withdrawAmount.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Withdraws must be greater than or equal to zero");
-        }
+        checkSignOfDepositOrWithraw(withdrawAmount);
         BigDecimal withdrawTest = this.balance.subtract(withdrawAmount);
         if (withdrawTest.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Withdraw amounts cannot exceed current balance");
         }
         BigDecimal scaledDepositAmount = withdrawAmount.setScale(2, RoundingMode.HALF_UP);
         this.balance = this.balance.subtract(scaledDepositAmount);
+    }
+
+    private void checkSignOfDepositOrWithraw(BigDecimal depositOrWithdrawAmount) {
+        if (depositOrWithdrawAmount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Deposits or withdraws must be greater than or equal to zero");
+        }
     }
 }

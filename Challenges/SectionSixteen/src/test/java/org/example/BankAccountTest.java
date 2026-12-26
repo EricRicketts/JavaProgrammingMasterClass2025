@@ -62,7 +62,7 @@ public class BankAccountTest {
                 () -> { bankAccount.deposit(new BigDecimal("-0.01")); }
             );
 
-            assertEquals("Deposits must be greater than or equal to zero", exception.getMessage());
+            assertEquals("Deposits or withdraws must be greater than or equal to zero", exception.getMessage());
         }
 
         @Test
@@ -87,7 +87,7 @@ public class BankAccountTest {
                 () -> { bankAccount.withdraw(new BigDecimal("-0.01")); }
             );
 
-            assertEquals("Withdraws must be greater than or equal to zero", exception.getMessage());
+            assertEquals("Deposits or withdraws must be greater than or equal to zero", exception.getMessage());
         }
 
         @Test
