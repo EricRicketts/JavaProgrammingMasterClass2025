@@ -26,16 +26,14 @@ public class BankAccount {
         checkSignOfDepositOrWithdraw(depositAmount);
         checkForExcessiveDeposit(depositAmount);
 
-        BigDecimal scaledDepositAmount = depositAmount.setScale(2, RoundingMode.HALF_UP);
-        this.balance = this.balance.add(scaledDepositAmount);
+        scaleDepositAmount(depositAmount);
     }
 
     public void withdraw(BigDecimal withdrawAmount) {
         checkSignOfDepositOrWithdraw(withdrawAmount);
         checkForExcessiveWithdraw(withdrawAmount);
 
-        BigDecimal scaledWithdrawAmount = withdrawAmount.setScale(2, RoundingMode.HALF_UP);
-        this.balance = this.balance.subtract(scaledWithdrawAmount);
+        scaleWithdrawAmount(withdrawAmount);
     }
 
     private void checkSignOfDepositOrWithdraw(BigDecimal depositOrWithdrawAmount) {
@@ -55,5 +53,15 @@ public class BankAccount {
         if (withdrawTest.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Withdraw amounts cannot exceed current balance");
         }
+    }
+
+    private void scaleDepositAmount(BigDecimal depositAmount) {
+        BigDecimal scaledDeposit = depositAmount.setScale(2, RoundingMode.HALF_UP);
+        this.balance = this.balance.add(scaledDeposit);
+    }
+
+    private void scaleWithdrawAmount(BigDecimal withdrawAmount) {
+        BigDecimal scaledWithdraw = withdrawAmount.setScale(2, RoundingMode.HALF_UP);
+        this.balance = this.balance.subtract(scaledWithdraw);
     }
 }
