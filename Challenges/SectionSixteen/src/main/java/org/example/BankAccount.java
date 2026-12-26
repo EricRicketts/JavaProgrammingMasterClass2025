@@ -5,6 +5,7 @@ import java.math.RoundingMode;
 
 public class BankAccount {
 
+    private static String depositCeiling = "10000";
     private final BankAccountType accountType;
     private BigDecimal balance;
 
@@ -22,16 +23,14 @@ public class BankAccount {
     }
 
     public void deposit(BigDecimal depositAmount) {
-        checkSignOfDepositOrWithraw(depositAmount);
-        if (depositAmount.compareTo(new BigDecimal("10000")) > 0) {
-            throw new IllegalArgumentException("Deposits cannot be greater than 10_000");
-        }
+        checkSignOfDepositOrWithdraw(depositAmount);
+        checkForExcessiveDeposit(depositAmount);
         BigDecimal scaledDepositAmount = depositAmount.setScale(2, RoundingMode.HALF_UP);
         this.balance = this.balance.add(scaledDepositAmount);
     }
 
     public void withdraw(BigDecimal withdrawAmount) {
-        checkSignOfDepositOrWithraw(withdrawAmount);
+        checkSignOfDepositOrWithdraw(withdrawAmount);
         BigDecimal withdrawTest = this.balance.subtract(withdrawAmount);
         if (withdrawTest.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Withdraw amounts cannot exceed current balance");
@@ -40,9 +39,15 @@ public class BankAccount {
         this.balance = this.balance.subtract(scaledDepositAmount);
     }
 
-    private void checkSignOfDepositOrWithraw(BigDecimal depositOrWithdrawAmount) {
+    private void checkSignOfDepositOrWithdraw(BigDecimal depositOrWithdrawAmount) {
         if (depositOrWithdrawAmount.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Deposits or withdraws must be greater than or equal to zero");
+        }
+    }
+
+    private void checkForExcessiveDeposit(BigDecimal depositAmount) {
+        if (depositAmount.compareTo(new BigDecimal(depositCeiling)) > 0) {
+            throw new IllegalArgumentException("Deposits cannot be greater than " + depositCeiling);
         }
     }
 }

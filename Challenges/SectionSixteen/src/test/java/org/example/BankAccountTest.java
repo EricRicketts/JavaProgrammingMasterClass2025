@@ -72,7 +72,7 @@ public class BankAccountTest {
                 () -> { bankAccount.deposit(new BigDecimal("10000.01")); }
             );
 
-            assertEquals("Deposits cannot be greater than 10_000", exception.getMessage());
+            assertEquals("Deposits cannot be greater than 10000", exception.getMessage());
         }
     }
 
