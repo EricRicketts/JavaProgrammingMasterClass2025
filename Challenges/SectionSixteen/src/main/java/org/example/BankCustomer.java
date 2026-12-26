@@ -32,7 +32,9 @@ public class BankCustomer {
     }
 
     private Integer checkForNegativeId(Integer id) {
-        return id < 0 ? 0 : id;
+        if(Objects.isNull(id)) return 0;
+        if (id < 0) return 0;
+        return id;
     }
 
     @Override

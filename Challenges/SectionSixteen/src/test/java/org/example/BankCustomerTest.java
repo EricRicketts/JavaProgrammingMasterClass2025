@@ -13,14 +13,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class BankCustomerTest {
 
-    private BankCustomer bankCustomer;
+    private BankCustomer bankCustomer, secondBankCustomer;
     private BankAccount firstAccount, secondAccount;
+    private List<BankAccount> accounts;
 
     @BeforeEach
     public void setUp() {
         firstAccount = new BankAccount(BankAccountType.CHECKING, new BigDecimal("100.00"));
         secondAccount = new BankAccount(BankAccountType.SAVINGS, new BigDecimal("200.00"));
-        List<BankAccount> accounts = new ArrayList<>(List.of(
+        accounts = new ArrayList<>(List.of(
             new BankAccount(BankAccountType.CHECKING, new BigDecimal("100.00")),
             new BankAccount(BankAccountType.SAVINGS, new BigDecimal("200.00"))
         ));
@@ -47,6 +48,29 @@ public class BankCustomerTest {
                 firstAccount, secondAccount
             );
             assertEquals(expectedBankAccounts, bankCustomer.getAccounts());
+        }
+    }
+
+    @Nested
+    @DisplayName("test name and id checks")
+    class TestNameAndIdChecks {
+
+        @Test
+        public void testNullNameCheck() {
+            secondBankCustomer = new BankCustomer(null, 333, accounts);
+            assertEquals("", secondBankCustomer.getName());
+        }
+
+        @Test
+        public void testNullIdCheck() {
+            secondBankCustomer = new BankCustomer("Foo Bar", null, accounts);
+            assertEquals(0, secondBankCustomer.getId());
+        }
+
+        @Test
+        public void testNegativeIdCheck() {
+            secondBankCustomer = new BankCustomer("Foo Bar", -1, accounts);
+            assertEquals(0, secondBankCustomer.getId());
         }
     }
 }
