@@ -26,6 +26,11 @@ public class BankAccountTest {
         public void testBankAccountTypeGetter() {
             assertEquals(BankAccountType.CHECKING, bankAccount.getBankAccountType());
         }
+
+        @Test
+        public void testBankAccountBalanceGetter() {
+            assertEquals(new BigDecimal("100.00"), bankAccount.getBalance());
+        }
     }
 
 }

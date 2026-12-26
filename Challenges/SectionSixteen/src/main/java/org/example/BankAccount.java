@@ -16,4 +16,8 @@ public class BankAccount {
     public BankAccountType getBankAccountType() {
         return this.accountType;
     }
+
+    public BigDecimal getBalance() {
+        return this.balance;
+    }
 }
