@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BankAccountTest {
 
-    private BankAccount bankAccount;
+    private BankAccount bankAccount, secondBankAccount;
 
     @BeforeEach
     public void setUp() {
@@ -118,5 +118,29 @@ public class BankAccountTest {
             assertNotEquals(currentBankAccountType, bankAccount.getBankAccountType());
             assertEquals(expectedBankAccountType, bankAccount.getBankAccountType());
         }
+    }
+
+    @Nested
+    @DisplayName("test for equal bank accounts")
+    class TestForEqualBankAccounts {
+
+        @Test
+        public void testEqualsBankAccounts() {
+            secondBankAccount = new BankAccount(BankAccountType.CHECKING, new BigDecimal("100.00"));
+            assertEquals(bankAccount, secondBankAccount);
+        }
+
+        @Test
+        public void testNonEqualBankAccountsDifferentAccountType() {
+            secondBankAccount = new BankAccount(BankAccountType.SAVINGS, new BigDecimal("100.00"));
+            assertNotEquals(bankAccount, secondBankAccount);
+        }
+
+        @Test
+        public void testNonEqualBankAccountsDifferentBalance() {
+            secondBankAccount = new BankAccount(BankAccountType.CHECKING, new BigDecimal("101.00"));
+            assertNotEquals(bankAccount, secondBankAccount);
+        }
+
     }
 }

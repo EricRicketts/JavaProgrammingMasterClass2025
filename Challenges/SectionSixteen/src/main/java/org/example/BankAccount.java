@@ -2,6 +2,7 @@ package org.example;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Objects;
 
 public class BankAccount {
 
@@ -63,5 +64,17 @@ public class BankAccount {
     private void scaleWithdrawAmount(BigDecimal withdrawAmount) {
         BigDecimal scaledWithdraw = withdrawAmount.setScale(2, RoundingMode.HALF_UP);
         this.balance = this.balance.subtract(scaledWithdraw);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        BankAccount that = (BankAccount) o;
+        return accountType == that.accountType && Objects.equals(getBalance(), that.getBalance());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(accountType, getBalance());
     }
 }
