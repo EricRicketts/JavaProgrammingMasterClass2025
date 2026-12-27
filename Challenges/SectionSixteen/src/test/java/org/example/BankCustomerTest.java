@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class BankCustomerTest {
 
@@ -71,6 +72,38 @@ public class BankCustomerTest {
         public void testNegativeIdCheck() {
             secondBankCustomer = new BankCustomer("Foo Bar", -1, accounts);
             assertEquals(0, secondBankCustomer.getId());
+        }
+    }
+
+    @Nested
+    @DisplayName("test equality between bank customers")
+    class TestEqualityBetweenBankCustomers {
+
+        @Test
+        public void testEqualBankCustomers() {
+            secondBankCustomer = new BankCustomer("Elmer Fudd", 231, accounts);
+            assertEquals(bankCustomer, secondBankCustomer);
+        }
+
+        @Test
+        public void testNonEqualBankCustomersDifferentNames() {
+            secondBankCustomer = new BankCustomer("Elmer Fuddy", 231, accounts);
+            assertNotEquals(bankCustomer, secondBankCustomer);
+        }
+
+        @Test
+        public void testNonEqualBankCustomersDifferentIds() {
+            secondBankCustomer = new BankCustomer("Elmer Fudd", 232, accounts);
+            assertNotEquals(bankCustomer, secondBankCustomer);
+        }
+
+        @Test
+        public void testNonEqualBankCustomersDifferentAccounts() {
+            secondAccount = new BankAccount(BankAccountType.SAVINGS, new BigDecimal("200.01"));
+            List<BankAccount> newAccounts = new ArrayList<>(List.of(firstAccount, secondAccount));
+            secondBankCustomer = new BankCustomer("Elmer Fudd", 231, newAccounts);
+
+            assertNotEquals(bankCustomer, secondBankCustomer);
         }
     }
 }
