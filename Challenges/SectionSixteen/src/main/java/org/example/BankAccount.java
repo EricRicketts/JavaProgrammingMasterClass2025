@@ -10,7 +10,7 @@ public class BankAccount {
     private final BankAccountType accountType;
     private final BigDecimal balance;
 
-    public BankAccount(BankAccountType accountType, BigDecimal initialBalance) {
+    BankAccount(BankAccountType accountType, BigDecimal initialBalance) {
         this.accountType = accountType;
         this.balance = initialBalance.setScale(2, RoundingMode.HALF_UP);
     }
