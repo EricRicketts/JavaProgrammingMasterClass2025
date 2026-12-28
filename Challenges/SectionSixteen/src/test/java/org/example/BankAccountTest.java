@@ -34,75 +34,6 @@ public class BankAccountTest {
     }
 
     @Nested
-    @DisplayName("test make deposits and withdraws")
-    class TestMakeDepositsAndWithdraws {
-
-        @Test
-        public void testMakeADeposit() {
-            bankAccount.deposit(new BigDecimal("54.136"));
-            assertEquals(new BigDecimal("154.14"), bankAccount.getBalance());
-        }
-
-        @Test
-        public void testMakeAWithdraw() {
-            bankAccount.withdraw(new BigDecimal("54.136"));
-            assertEquals(new BigDecimal("45.86"), bankAccount.getBalance());
-        }
-    }
-
-    @Nested
-    @DisplayName("test exceptions for negative deposits or exceeding 10_000")
-    class TestDepositExceptions {
-
-        @Test
-        public void testExceptionForNegativeDeposit() {
-            IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> { bankAccount.deposit(new BigDecimal("-0.01")); }
-            );
-
-            assertEquals("Deposits or withdraws must be greater than or equal to zero", exception.getMessage());
-        }
-
-        @Test
-        public void testExceptionForDepositGreaterThanTenThousand() {
-            IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> { bankAccount.deposit(new BigDecimal("10000.01")); }
-            );
-
-            assertEquals("Deposits cannot be greater than 10000", exception.getMessage());
-        }
-    }
-
-    @Nested
-    @DisplayName("test negative withdraws or too large a withdraw")
-    class TestNegativeOrExcessiveWithdraw {
-
-        @Test
-        public void testExceptionForNegativeWithdraw() {
-            IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> { bankAccount.withdraw(new BigDecimal("-0.01")); }
-            );
-
-            assertEquals("Deposits or withdraws must be greater than or equal to zero", exception.getMessage());
-        }
-
-        @Test
-        public void testExceptionForExcessiveWithdraw() {
-            IllegalArgumentException exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> {
-                    bankAccount.withdraw(new BigDecimal("100.01"));
-                }
-            );
-
-            assertEquals("Withdraw amounts cannot exceed current balance", exception.getMessage());
-        }
-    }
-
-    @Nested
     @DisplayName("test cannot change bank account type")
     class TestCannotChangeBankAccountType {
 
@@ -117,6 +48,19 @@ public class BankAccountTest {
             currentBankAccountType = BankAccountType.SAVINGS;
             assertNotEquals(currentBankAccountType, bankAccount.getBankAccountType());
             assertEquals(expectedBankAccountType, bankAccount.getBankAccountType());
+        }
+
+        @Test
+        public void testCannotChangeBankAccountBalance() {
+            BigDecimal expectedBankAccountBalance = new BigDecimal("100.00");
+            BigDecimal currentBankAccountBalance = bankAccount.getBalance();
+            assertEquals(expectedBankAccountBalance, currentBankAccountBalance);
+
+            // Changing the reference variable currentBankAccountBalance will not change
+            // the balance field in the object because the field is final in the class.
+            currentBankAccountBalance = new BigDecimal("200.00");
+            assertNotEquals(currentBankAccountBalance, bankAccount.getBalance());
+            assertEquals(expectedBankAccountBalance, bankAccount.getBalance());
         }
     }
 
@@ -141,6 +85,5 @@ public class BankAccountTest {
             secondBankAccount = new BankAccount(BankAccountType.CHECKING, new BigDecimal("101.00"));
             assertNotEquals(bankAccount, secondBankAccount);
         }
-
     }
 }

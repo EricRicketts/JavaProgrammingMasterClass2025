@@ -106,4 +106,20 @@ public class BankCustomerTest {
             assertNotEquals(bankCustomer, secondBankCustomer);
         }
     }
+
+    @Nested
+    @DisplayName("test final fields in bank customer cannot be changed")
+    class TestBankCustomerFieldsAreImmutable {
+
+        @Test
+        public void testBankCustomerNameIsImmutable() {
+            String name = bankCustomer.getName();
+            assertEquals("Elmer Fudd", name);
+            assertEquals("Elmer Fudd",  bankCustomer.getName());
+
+            name = "Daffy Duck";
+            assertEquals("Daffy Duck", name);
+            assertEquals("Elmer Fudd",  bankCustomer.getName());
+        }
+    }
 }

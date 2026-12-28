@@ -8,7 +8,7 @@ public class BankAccount {
 
     private static String depositCeiling = "10000";
     private final BankAccountType accountType;
-    private BigDecimal balance;
+    private final BigDecimal balance;
 
     public BankAccount(BankAccountType accountType, BigDecimal initialBalance) {
         this.accountType = accountType;
@@ -23,47 +23,9 @@ public class BankAccount {
         return this.balance;
     }
 
-    public void deposit(BigDecimal depositAmount) {
-        checkSignOfDepositOrWithdraw(depositAmount);
-        checkForExcessiveDeposit(depositAmount);
-
-        scaleDepositAmount(depositAmount);
-    }
-
-    public void withdraw(BigDecimal withdrawAmount) {
-        checkSignOfDepositOrWithdraw(withdrawAmount);
-        checkForExcessiveWithdraw(withdrawAmount);
-
-        scaleWithdrawAmount(withdrawAmount);
-    }
-
-    private void checkSignOfDepositOrWithdraw(BigDecimal depositOrWithdrawAmount) {
-        if (depositOrWithdrawAmount.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Deposits or withdraws must be greater than or equal to zero");
-        }
-    }
-
-    private void checkForExcessiveDeposit(BigDecimal depositAmount) {
-        if (depositAmount.compareTo(new BigDecimal(depositCeiling)) > 0) {
-            throw new IllegalArgumentException("Deposits cannot be greater than " + depositCeiling);
-        }
-    }
-
-    private void checkForExcessiveWithdraw(BigDecimal withdrawAmount) {
-        BigDecimal withdrawTest = this.balance.subtract(withdrawAmount);
-        if (withdrawTest.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Withdraw amounts cannot exceed current balance");
-        }
-    }
-
-    private void scaleDepositAmount(BigDecimal depositAmount) {
-        BigDecimal scaledDeposit = depositAmount.setScale(2, RoundingMode.HALF_UP);
-        this.balance = this.balance.add(scaledDeposit);
-    }
-
-    private void scaleWithdrawAmount(BigDecimal withdrawAmount) {
-        BigDecimal scaledWithdraw = withdrawAmount.setScale(2, RoundingMode.HALF_UP);
-        this.balance = this.balance.subtract(scaledWithdraw);
+    @Override
+    public String toString() {
+        return "%s $%.2f".formatted(accountType, balance);
     }
 
     @Override
