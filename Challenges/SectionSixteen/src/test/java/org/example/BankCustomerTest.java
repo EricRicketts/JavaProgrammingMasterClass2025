@@ -121,5 +121,31 @@ public class BankCustomerTest {
             assertEquals("Daffy Duck", name);
             assertEquals("Elmer Fudd",  bankCustomer.getName());
         }
+
+        @Test
+        public void testBankCustomerIdIsImmutable() {
+            Integer id = bankCustomer.getId();
+            assertEquals(231, id);
+            assertEquals(231, bankCustomer.getId());
+
+            id = 555;
+            assertEquals(555, id);
+            assertEquals(231, bankCustomer.getId());
+        }
+
+        @Test
+        public void testBankCustomerBankAccountsAreImmutable() {
+            List<BankAccount> bankAccounts = bankCustomer.getAccounts();
+            assertEquals(accounts, bankAccounts);
+            assertEquals(accounts, bankCustomer.getAccounts());
+
+            bankAccounts = new ArrayList<>(List.of(
+                new BankAccount(BankAccountType.MONEY_MARKET, new BigDecimal("100.00")),
+                new BankAccount(BankAccountType.CHECKING, new BigDecimal("200.00"))
+                )
+            );
+            assertNotEquals(bankAccounts, bankCustomer.getAccounts());
+            assertEquals(accounts, bankCustomer.getAccounts());
+        }
     }
 }
