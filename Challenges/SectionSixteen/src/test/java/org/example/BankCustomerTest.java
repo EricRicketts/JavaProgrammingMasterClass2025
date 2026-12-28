@@ -26,7 +26,11 @@ public class BankCustomerTest {
             new BankAccount(BankAccountType.CHECKING, new BigDecimal("100.00")),
             new BankAccount(BankAccountType.SAVINGS, new BigDecimal("200.00"))
         ));
-        bankCustomer = new BankCustomer("Elmer Fudd", 231, accounts);
+        bankCustomer = new BankCustomer(
+            "Elmer Fudd",
+            new BigDecimal("100.00"),
+            new BigDecimal("200.00")
+        );
     }
 
     @Nested
@@ -58,20 +62,12 @@ public class BankCustomerTest {
 
         @Test
         public void testNullNameCheck() {
-            secondBankCustomer = new BankCustomer(null, 333, accounts);
+            secondBankCustomer = new BankCustomer(
+                null,
+                new BigDecimal("115.65"),
+                new BigDecimal("255.75")
+            );
             assertEquals("", secondBankCustomer.getName());
-        }
-
-        @Test
-        public void testNullIdCheck() {
-            secondBankCustomer = new BankCustomer("Foo Bar", null, accounts);
-            assertEquals(0, secondBankCustomer.getId());
-        }
-
-        @Test
-        public void testNegativeIdCheck() {
-            secondBankCustomer = new BankCustomer("Foo Bar", -1, accounts);
-            assertEquals(0, secondBankCustomer.getId());
         }
     }
 
@@ -81,19 +77,21 @@ public class BankCustomerTest {
 
         @Test
         public void testEqualBankCustomers() {
-            secondBankCustomer = new BankCustomer("Elmer Fudd", 231, accounts);
+            secondBankCustomer = new BankCustomer(
+                "Elmer Fudd",
+                new BigDecimal("100.00"),
+                new BigDecimal("200.00")
+            );
             assertEquals(bankCustomer, secondBankCustomer);
         }
 
         @Test
         public void testNonEqualBankCustomersDifferentNames() {
-            secondBankCustomer = new BankCustomer("Elmer Fuddy", 231, accounts);
-            assertNotEquals(bankCustomer, secondBankCustomer);
-        }
-
-        @Test
-        public void testNonEqualBankCustomersDifferentIds() {
-            secondBankCustomer = new BankCustomer("Elmer Fudd", 232, accounts);
+            new BankCustomer(
+                "Daffy Duck",
+                new BigDecimal("100.00"),
+                new BigDecimal("200.00")
+            );
             assertNotEquals(bankCustomer, secondBankCustomer);
         }
 
