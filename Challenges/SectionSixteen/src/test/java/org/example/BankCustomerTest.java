@@ -9,8 +9,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BankCustomerTest {
 
@@ -44,7 +43,7 @@ public class BankCustomerTest {
 
         @Test
         public void testBankCustomerIdGetter() {
-            assertEquals(231, bankCustomer.getId());
+            assertEquals(10_000_000, bankCustomer.getId());
         }
 
         @Test
@@ -97,9 +96,11 @@ public class BankCustomerTest {
 
         @Test
         public void testNonEqualBankCustomersDifferentAccounts() {
-            secondAccount = new BankAccount(BankAccountType.SAVINGS, new BigDecimal("200.01"));
-            List<BankAccount> newAccounts = new ArrayList<>(List.of(firstAccount, secondAccount));
-            secondBankCustomer = new BankCustomer("Elmer Fudd", 231, newAccounts);
+            secondBankCustomer = new BankCustomer(
+                "Elmer Fudd",
+                new BigDecimal("101.00"),
+                new BigDecimal("200.00")
+            );
 
             assertNotEquals(bankCustomer, secondBankCustomer);
         }
@@ -123,12 +124,12 @@ public class BankCustomerTest {
         @Test
         public void testBankCustomerIdIsImmutable() {
             Integer id = bankCustomer.getId();
-            assertEquals(231, id);
-            assertEquals(231, bankCustomer.getId());
+            assertTrue(id >= 10_000_000 && id <= 10_000_025);
+            assertTrue(bankCustomer.getId() >= 10_000_000 && bankCustomer.getId() <= 10_000_025);
 
             id = 555;
             assertEquals(555, id);
-            assertEquals(231, bankCustomer.getId());
+            assertTrue(bankCustomer.getId() >= 10_000_000 && bankCustomer.getId() <= 10_000_025);
         }
 
         @Test
