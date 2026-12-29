@@ -5,12 +5,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class StudentTest {
 
     private StringBuilder bobsNotes, billsNotes;
     private Student bob, bill;
+    private List<Student> students, studentsFirstCopy;
 
     @BeforeEach
     public void setUp() {
@@ -18,6 +22,8 @@ public class StudentTest {
         billsNotes = new StringBuilder("Bill struggles with generics");
         bob = new Student("Bob", bobsNotes);
         bill = new Student("Bill", billsNotes);
+        students = new ArrayList<>(List.of(bob, bill));
+        studentsFirstCopy = new ArrayList<>(students);
     }
 
     @Nested
@@ -42,6 +48,35 @@ public class StudentTest {
         @Test
         public void testStudentNotesGetterForBill() {
             assertEquals("Bill struggles with generics", bill.getStudentNotes().toString());
+        }
+    }
+
+    @Nested
+    @DisplayName("test a change to bobs notes changes bob")
+    class TestChangesToBobsNotesChangesBob {
+
+        @Test
+        public void testAppendANoteToBobsNotes() {
+            /*
+                In this test Bob's notes, the StringBuilder object itself, has been changed after
+                the student Bob was instantiated and had an empty String for his notes upon calling
+                the Student constructor for Bob.  However, upon changing the StringBuilder object for
+                Bob's notes, this change is picked up by the Student object Bob.  More than likely this
+                is an unwanted side effect.
+            */
+            assertEquals("", bob.getStudentNotes().toString());
+            bobsNotes.append("Bob was one of my first students");
+            assertEquals("Bob was one of my first students", bob.getStudentNotes().toString());
+        }
+
+        @Test
+        public void testAddStudentToCopyOfStudentsList() {
+            assertEquals(2, students.size());
+            assertEquals(2, studentsFirstCopy.size());
+            studentsFirstCopy.add(new Student("Bonnie", new StringBuilder()));
+
+            assertEquals(2, students.size());
+            assertEquals(3, studentsFirstCopy.size());
         }
     }
 }
