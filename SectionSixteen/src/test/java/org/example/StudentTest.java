@@ -9,12 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class StudentTest {
 
     private StringBuilder bobsNotes, billsNotes;
     private Student bob, bill;
-    private List<Student> students, studentsFirstCopy;
+    private List<Student> students, studentsFirstCopy, studentsSecondCopy;
 
     @BeforeEach
     public void setUp() {
@@ -24,6 +25,7 @@ public class StudentTest {
         bill = new Student("Bill", billsNotes);
         students = new ArrayList<>(List.of(bob, bill));
         studentsFirstCopy = new ArrayList<>(students);
+        studentsSecondCopy = List.copyOf(students);
     }
 
     @Nested
@@ -77,6 +79,34 @@ public class StudentTest {
 
             assertEquals(2, students.size());
             assertEquals(3, studentsFirstCopy.size());
+        }
+
+        @Test
+        public void testUpdateStudentAddedToCopiedCollection() {
+            studentsFirstCopy.add(new Student("Bonnie", new StringBuilder()));
+            StringBuilder bonniesNotes = studentsFirstCopy.get(2).getStudentNotes();
+            bonniesNotes.append("Bonnie is taking three of my courses");
+
+            assertEquals(
+                "Bonnie is taking three of my courses",
+                studentsFirstCopy.get(2).getStudentNotes().toString()
+            );
+        }
+
+        @Test
+        public void testCannotAddToAnImmutableCollection() {
+            UnsupportedOperationException exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsSecondCopy.add(new Student("Bonnie", new StringBuilder()))
+            );
+        }
+
+        @Test
+        public void testCannotUpdateAnImmutableCollection() {
+            UnsupportedOperationException exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsSecondCopy.set(0, new Student("Bonnie", new StringBuilder()))
+            );
         }
     }
 }
