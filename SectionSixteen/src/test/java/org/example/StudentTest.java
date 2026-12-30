@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -125,13 +126,44 @@ public class StudentTest {
         public void testImmutableCollectionCanHaveChangesIfUnderlyingDataIsMutable() {
             /*
                 Though studentsSecondCopy is immutable, the individual elements, namely, the
-                StringBuilder for the notes field can be changed.
+                StringBuilder for the notes field can be changed.  Really this is properly
+                described as an unmodifiable collection, it is an immutable collection only if
+                the elements within the collection are fully immutable.
             */
             String newNote = "Bob likes advanced mathematics";
             assertEquals("", studentsSecondCopy.getFirst().getStudentNotes().toString());
             bobsNotes.append(newNote);
 
             assertEquals(newNote, studentsSecondCopy.getFirst().getStudentNotes().toString());
+        }
+
+        @Test
+        public void testUnModifiableListUsingCollectionsMethod() {
+            // As with the previous tests, I can change the original list and as a side effect
+            // the change will be reflected in studentsThirdCopy, I cannot update studentsThirdCopy
+            // by adding or removing from the list.
+            List<Student> studentsThirdCopy = Collections.unmodifiableList(students);
+            String expected = "Bill struggles with generics";
+            assertEquals(expected, studentsThirdCopy.get(1).getStudentNotes().toString());
+
+            billsNotes.append(".  Bill now grasps generics.");
+            expected = "Bill struggles with generics.  Bill now grasps generics.";
+            assertEquals(expected, studentsThirdCopy.get(1).getStudentNotes().toString());
+
+            UnsupportedOperationException exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsThirdCopy.add(new Student("Bonnie", new StringBuilder()))
+            );
+
+            exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsThirdCopy.remove(1)
+            );
+
+            exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsThirdCopy.set(1, new Student("Bonnie", new StringBuilder()))
+            );
         }
     }
 }
