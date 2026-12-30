@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -83,6 +84,7 @@ public class StudentTest {
 
         @Test
         public void testUpdateStudentAddedToCopiedCollection() {
+            // studentsFirstCopy was instantiated as a new Arraylist so it is modifiable.
             studentsFirstCopy.add(new Student("Bonnie", new StringBuilder()));
             StringBuilder bonniesNotes = studentsFirstCopy.get(2).getStudentNotes();
             bonniesNotes.append("Bonnie is taking three of my courses");
@@ -95,6 +97,8 @@ public class StudentTest {
 
         @Test
         public void testCannotAddToAnImmutableCollection() {
+            // studentsSecondCopy was instantiated using List.copyOf() which returns an
+            // immutable list.
             UnsupportedOperationException exception = assertThrows(
                 UnsupportedOperationException.class,
                 () -> studentsSecondCopy.add(new Student("Bonnie", new StringBuilder()))
@@ -107,6 +111,27 @@ public class StudentTest {
                 UnsupportedOperationException.class,
                 () -> studentsSecondCopy.set(0, new Student("Bonnie", new StringBuilder()))
             );
+        }
+
+        @Test
+        public void testCannotSortAnImmutableCollection() {
+            UnsupportedOperationException exception = assertThrows(
+                UnsupportedOperationException.class,
+                () -> studentsSecondCopy.sort(Comparator.comparing(Student::getName))
+            );
+        }
+
+        @Test
+        public void testImmutableCollectionCanHaveChangesIfUnderlyingDataIsMutable() {
+            /*
+                Though studentsSecondCopy is immutable, the individual elements, namely, the
+                StringBuilder for the notes field can be changed.
+            */
+            String newNote = "Bob likes advanced mathematics";
+            assertEquals("", studentsSecondCopy.getFirst().getStudentNotes().toString());
+            bobsNotes.append(newNote);
+
+            assertEquals(newNote, studentsSecondCopy.getFirst().getStudentNotes().toString());
         }
     }
 }
