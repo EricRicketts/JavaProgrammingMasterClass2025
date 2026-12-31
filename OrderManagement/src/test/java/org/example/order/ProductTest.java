@@ -33,5 +33,15 @@ public class ProductTest {
             );
             assertEquals(exceptionMessage, exception.getMessage());
         }
+
+        @Test
+        public void testNullCheckForPrice() {
+            exceptionMessage = "price";
+            NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> new Product("Elmer Fudd", null)
+            );
+            assertEquals(exceptionMessage, exception.getMessage());
+        }
     }
 }
