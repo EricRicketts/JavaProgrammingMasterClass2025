@@ -90,6 +90,17 @@ public class ProductTest {
     }
 
     @Nested
+    @DisplayName("test product equals and hashcode")
+    class TestProductEqualsAndHashCode {
+
+        @Test
+        public void testProductEquality() {
+            Product secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.655"));
+            assertEquals(product, secondProduct);
+        }
+    }
+
+    @Nested
     @DisplayName("test product to string")
     class TestProductToStringMethod {
 
