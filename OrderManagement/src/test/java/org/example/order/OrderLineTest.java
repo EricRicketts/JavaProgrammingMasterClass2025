@@ -1,0 +1,61 @@
+package org.example.order;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class OrderLineTest {
+
+    private OrderLine orderLine;
+    private String errorMessage;
+
+    @BeforeEach
+    public void setUp() {
+        orderLine = new OrderLine(
+            new Product("Book", new BigDecimal("23.55")),
+            2);
+    }
+
+    @Nested
+    @DisplayName("test constructor checks")
+    class TestOrderLineConstructorChecks {
+
+        @Test
+        public void testNonNullProductArgumentCheck() {
+            errorMessage = "product";
+            NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> new OrderLine(null, 2)
+            );
+            assertEquals(errorMessage, exception.getMessage());
+        }
+
+        @Test
+        public void testQuantityLessThanZeroArgumentCheck() {
+            errorMessage = "Quantity must be positive";
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new OrderLine(
+                    new Product("FooBar", new BigDecimal("3.45")), -1)
+            );
+            assertEquals(errorMessage, exception.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("test subtotal calculation")
+    class TestSubTotalCalculation {
+
+        @Test
+        public void testSubTotalCalculation() {
+            BigDecimal expectedSubTotal = new BigDecimal("47.10");
+
+            assertEquals(expectedSubTotal, orderLine.subtotal());
+        }
+    }
+}
