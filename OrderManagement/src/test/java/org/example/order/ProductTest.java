@@ -18,6 +18,7 @@ public class ProductTest {
     @BeforeEach
     public void setUp() {
         product = new Product("Book: The Hobbit", new BigDecimal("21.655"));
+        secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.655"));
         exceptionMessage = "Product needs a name and a non-negative price";
         defaultName = "Elmer Fudd";
         defaultPrice = new BigDecimal("11.55");
@@ -89,12 +90,11 @@ public class ProductTest {
     }
 
     @Nested
-    @DisplayName("test product equals and hashcode")
-    class TestProductEqualsAndHashCode {
+    @DisplayName("test product equality")
+    class TestProductEquality {
 
         @Test
         public void testProductEquality() {
-            secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.655"));
             assertEquals(product, secondProduct);
         }
 
@@ -108,6 +108,33 @@ public class ProductTest {
         public void testProductNonEqualityDifferentPrices() {
             secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.64"));
             assertNotEquals(product, secondProduct);
+        }
+    }
+
+    @Nested
+    @DisplayName("test product hash codes")
+    class TestProductHashCodes {
+
+        @Test
+        public void testIdenticalObjectsHaveTheSameHashCodes() {
+            assertEquals(product.hashCode(), secondProduct.hashCode());
+        }
+
+        @Test
+        public void testHashCodeIsInvariantAcrossRepeatedCalls() {
+            assertEquals(product.hashCode(), product.hashCode());
+        }
+
+        @Test
+        public void testProductsWithDifferentNamesHaveDifferentHashCodes() {
+            secondProduct = new Product("The Fellowship of the Ring", new BigDecimal("21.655"));
+            assertNotEquals(product.hashCode(), secondProduct.hashCode());
+        }
+
+        @Test
+        public void testProductsWithDifferentPricesHaveDifferentHashCodes() {
+            secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.65"));
+            assertNotEquals(product.hashCode(), secondProduct.hashCode());
         }
     }
 
