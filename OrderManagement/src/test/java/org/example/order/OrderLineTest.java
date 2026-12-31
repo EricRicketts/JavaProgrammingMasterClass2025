@@ -58,4 +58,15 @@ public class OrderLineTest {
             assertEquals(expectedSubTotal, orderLine.subtotal());
         }
     }
+
+    @Nested
+    @DisplayName("test order line to string")
+    class TestOrderLineToString {
+
+        @Test
+        public void testOrderLineToString() {
+            String expected = "OrderLine[product=Product[name=Book, price=23.55], quantity=2]";
+            assertEquals(expected, orderLine.toString());
+        }
+    }
 }
