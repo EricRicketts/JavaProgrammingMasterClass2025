@@ -95,6 +95,48 @@ public class OrderLineTest {
     }
 
     @Nested
+    @DisplayName("test OrderLine hash codes")
+    class TestOrderLineHashCodes {
+
+        @Test
+        public void testIdenticalOrderLineObjectsHaveTheSameHashCodes() {
+            assertEquals(orderLine.hashCode(), secondOrderLine.hashCode());
+        }
+
+        @Test
+        public void testRepeatedCallsDoesNotChangeTheOrderLineHashCode() {
+            assertEquals(orderLine.hashCode(), orderLine.hashCode());
+        }
+
+        @Test
+        public void testOrderLinesWithDifferentProductNamesHaveDifferentHashCodes() {
+            secondOrderLine = new OrderLine(
+                new Product("Lego Set", new BigDecimal("23.55")),
+                2);
+
+            assertNotEquals(orderLine.hashCode(), secondOrderLine.hashCode());
+        }
+
+        @Test
+        public void testOrderLinesWithDifferentProductPricesHaveDifferentHashCodes() {
+            secondOrderLine = new OrderLine(
+                new Product("Book", new BigDecimal("23.54")),
+                2);
+
+            assertNotEquals(orderLine.hashCode(), secondOrderLine.hashCode());
+        }
+
+        @Test
+        public void testOrderLinesWithDifferentProductQuantitiesHaveDifferentHashCodes() {
+            secondOrderLine = new OrderLine(
+                new Product("Book", new BigDecimal("23.55")),
+                1);
+
+            assertNotEquals(orderLine.hashCode(), secondOrderLine.hashCode());
+        }
+    }
+
+    @Nested
     @DisplayName("test subtotal calculation")
     class TestSubTotalCalculation {
 
