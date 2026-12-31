@@ -7,12 +7,11 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ProductTest {
 
-    private Product product;
+    private Product product, secondProduct;
     private String exceptionMessage, defaultName;
     private BigDecimal defaultPrice;
 
@@ -95,8 +94,20 @@ public class ProductTest {
 
         @Test
         public void testProductEquality() {
-            Product secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.655"));
+            secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.655"));
             assertEquals(product, secondProduct);
+        }
+
+        @Test
+        public void testProductNonEqualityDifferentNames() {
+            secondProduct = new Product("Book: The Fellowship of the Ring", new BigDecimal("21.655"));
+            assertNotEquals(product, secondProduct);
+        }
+
+        @Test
+        public void testProductNonEqualityDifferentPrices() {
+            secondProduct = new Product("Book: The Hobbit", new BigDecimal("21.64"));
+            assertNotEquals(product, secondProduct);
         }
     }
 
