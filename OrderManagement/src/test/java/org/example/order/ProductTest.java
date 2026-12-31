@@ -56,5 +56,14 @@ public class ProductTest {
             );
             assertEquals(exceptionMessage, exception.getMessage());
         }
+
+        @Test
+        public void testNegativePriceCheckForPriceOfProduct() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Product(defaultName, new BigDecimal("-0.01"))
+            );
+            assertEquals(exceptionMessage, exception.getMessage());
+        }
     }
 }
