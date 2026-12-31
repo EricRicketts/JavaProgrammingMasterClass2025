@@ -13,11 +13,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class ProductTest {
 
     private Product product;
-    private String exceptionMessage;
+    private String exceptionMessage, defaultName;
+    private BigDecimal defaultPrice;
 
     @BeforeEach
     public void setUp() {
         product = new Product("Book: The Hobbit", new BigDecimal("21.656"));
+        exceptionMessage = "Product needs a name and a non-negative price";
+        defaultName = "Elmer Fudd";
+        defaultPrice = new BigDecimal("11.55");
     }
 
     @Nested
@@ -25,7 +29,7 @@ public class ProductTest {
     class TestDataChecksForProduct {
 
         @Test
-        public void testNullCheckForName() {
+        public void testNullCheckForProductName() {
             exceptionMessage = "name";
             NullPointerException exception = assertThrows(
                 NullPointerException.class,
@@ -35,11 +39,20 @@ public class ProductTest {
         }
 
         @Test
-        public void testNullCheckForPrice() {
+        public void testNullCheckForProductPrice() {
             exceptionMessage = "price";
             NullPointerException exception = assertThrows(
                 NullPointerException.class,
-                () -> new Product("Elmer Fudd", null)
+                () -> new Product(defaultName, null)
+            );
+            assertEquals(exceptionMessage, exception.getMessage());
+        }
+
+        @Test
+        public void testEmptyStringCheckForNameOfProduct() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Product("", defaultPrice)
             );
             assertEquals(exceptionMessage, exception.getMessage());
         }
