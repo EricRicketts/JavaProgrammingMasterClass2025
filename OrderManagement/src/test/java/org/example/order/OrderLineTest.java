@@ -11,12 +11,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class OrderLineTest {
 
-    private OrderLine orderLine;
+    private OrderLine orderLine, secondOrderLine;
     private String errorMessage;
 
     @BeforeEach
     public void setUp() {
         orderLine = new OrderLine(
+            new Product("Book", new BigDecimal("23.55")),
+            2);
+        secondOrderLine = new OrderLine(
             new Product("Book", new BigDecimal("23.55")),
             2);
         errorMessage = "Quantity must be positive";
@@ -54,6 +57,40 @@ public class OrderLineTest {
                     new Product("FooBar", new BigDecimal("3.45")), -1)
             );
             assertEquals(errorMessage, exception.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("test OrderLine equality")
+    class TestOrderLineEquality {
+
+        @Test
+        public void testOrderLineEquality() {
+            assertEquals(orderLine, secondOrderLine);
+        }
+
+        @Test
+        public void testOrderLineNonEqualityDifferentProductNames() {
+            secondOrderLine = new OrderLine(
+                new Product("Star Wars Lego Set", new BigDecimal("23.55")),
+                2);
+            assertNotEquals(orderLine, secondOrderLine);
+        }
+
+        @Test
+        public void testOrderLineNonEqualityDifferentProductPrices() {
+            secondOrderLine = new OrderLine(
+                new Product("Book", new BigDecimal("23.54")),
+                2);
+            assertNotEquals(orderLine, secondOrderLine);
+        }
+
+        @Test
+        public void testOrderLineNonEqualityDifferentProductQuantity() {
+            secondOrderLine = new OrderLine(
+                new Product("Book", new BigDecimal("23.55")),
+                1);
+            assertNotEquals(orderLine, secondOrderLine);
         }
     }
 
