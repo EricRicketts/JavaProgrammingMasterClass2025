@@ -88,4 +88,15 @@ public class ProductTest {
             assertEquals(new BigDecimal("21.66"), product.price());
         }
     }
+
+    @Nested
+    @DisplayName("test product to string")
+    class TestProductToStringMethod {
+
+        @Test
+        public void testProductToStringMethod() {
+            String expectedOutput = "Product[name=Book: The Hobbit, price=21.66]";
+            assertEquals(expectedOutput, product.toString());
+        }
+    }
 }
