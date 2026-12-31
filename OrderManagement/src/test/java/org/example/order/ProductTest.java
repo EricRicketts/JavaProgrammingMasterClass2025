@@ -18,7 +18,7 @@ public class ProductTest {
 
     @BeforeEach
     public void setUp() {
-        product = new Product("Book: The Hobbit", new BigDecimal("21.656"));
+        product = new Product("Book: The Hobbit", new BigDecimal("21.655"));
         exceptionMessage = "Product needs a name and a non-negative price";
         defaultName = "Elmer Fudd";
         defaultPrice = new BigDecimal("11.55");
@@ -64,6 +64,28 @@ public class ProductTest {
                 () -> new Product(defaultName, new BigDecimal("-0.01"))
             );
             assertEquals(exceptionMessage, exception.getMessage());
+        }
+
+        @Test
+        public void testRoundDownPriceCheckForPriceOfProduct() {
+            product = new Product(defaultName, new BigDecimal("34.154"));
+            assertEquals(new BigDecimal("34.15"), product.price());
+        }
+    }
+
+    @Nested
+    @DisplayName("test product getters")
+    class TestProductGetters {
+
+        @Test
+        public void testProductNameGetter() {
+            assertEquals("Book: The Hobbit", product.name());
+        }
+
+        @Test
+        public void testProductPriceGetter() {
+            // Price should round up, so this test is also a round up check for price.
+            assertEquals(new BigDecimal("21.66"), product.price());
         }
     }
 }
