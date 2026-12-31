@@ -19,6 +19,7 @@ public class OrderLineTest {
         orderLine = new OrderLine(
             new Product("Book", new BigDecimal("23.55")),
             2);
+        errorMessage = "Quantity must be positive";
     }
 
     @Nested
@@ -36,8 +37,17 @@ public class OrderLineTest {
         }
 
         @Test
+        public void testQuantityZeroArgumentCheck() {
+            IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new OrderLine(
+                    new Product("FooBar", new BigDecimal("3.45")), 0)
+            );
+            assertEquals(errorMessage, exception.getMessage());
+        }
+
+        @Test
         public void testQuantityLessThanZeroArgumentCheck() {
-            errorMessage = "Quantity must be positive";
             IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> new OrderLine(
