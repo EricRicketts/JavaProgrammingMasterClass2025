@@ -161,5 +161,35 @@ class OrderTest {
             // Equal Orders have matching hash codes.
             assertEquals(new Order("AGU123", orderLines).hashCode(), order.hashCode());
         }
+
+        @Test
+        public void testAddingAnElementToTheOriginalListDoesNotChangeTheOrderList() {
+            assertEquals(3, input.size());
+            assertEquals(3, order.lines().size());
+
+            OrderLine anotherOrderLine = new OrderLine(
+                new Product("Tool Chest", new BigDecimal("34.45")), 1
+            );
+
+            // Updating the original list backing the lines field in the Order object does not
+            // change the content of the list in the Order object.  copyOf returns an
+            // unmodifiable list which is used to initialize the lines field in the Order object.
+            input.add(anotherOrderLine);
+            assertEquals(4, input.size());
+            assertEquals(3, order.lines().size());
+        }
+
+        @Test
+        public void testSubtractingAnElementToTheOriginalListDoesNotChangeTheOrderList() {
+            assertEquals(3, input.size());
+            assertEquals(3, order.lines().size());
+
+            input.remove(0);
+            // Updating the original list backing the lines field in the Order object does not
+            // change the content of the list in the Order object.  copyOf returns an
+            // unmodifiable list which is used to initialize the lines field in the Order object.
+            assertEquals(2, input.size());
+            assertEquals(3, order.lines().size());
+        }
     }
 }
