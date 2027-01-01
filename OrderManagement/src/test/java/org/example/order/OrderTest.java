@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class OrderTest {
 
-    private List<OrderLine> orderLines;
+    private List<OrderLine> orderLines, input;
     private OrderLine firstOrderLine, secondOrderLine, thirdOrderLine;
     private Order order;
 
@@ -21,7 +21,7 @@ class OrderTest {
     public void setUp() {
         firstOrderLine =
             new OrderLine(
-                new Product("Book", new BigDecimal("14.56")),
+                new Product("Book", new BigDecimal("10.00")),
                 2);
         secondOrderLine =
             new OrderLine(
@@ -31,8 +31,9 @@ class OrderTest {
             new OrderLine(
                 new Product("Tool Chest", new BigDecimal("75.43")),
                 1);
+        input = new ArrayList<>(List.of(firstOrderLine, secondOrderLine, thirdOrderLine));
         orderLines = List.of(firstOrderLine, secondOrderLine, thirdOrderLine);
-        order = new Order("AGU123", orderLines);
+        order = new Order("AGU123", input);
     }
 
     @Test
@@ -107,6 +108,58 @@ class OrderTest {
         public void testOrderLinesGetter() {
             List<OrderLine> expectedLines = List.of(firstOrderLine, secondOrderLine, thirdOrderLine);
             assertEquals(expectedLines, order.lines());
+        }
+    }
+
+    @Nested
+    @DisplayName("test order list is immutable")
+    class TestOrderListIsImmutable {
+
+        @Test
+        public void testVerifyOrderListContent() {
+            assertEquals(3, input.size());
+            assertEquals(3, order.lines().size());
+            assertEquals(
+                new OrderLine(new Product("Book", new BigDecimal("10.00")), 2),
+                order.lines().getFirst()
+            );
+            assertEquals(
+                new OrderLine(new Product("Star Wars Legos", new BigDecimal("21.50")), 3),
+                order.lines().get(1)
+            );
+            assertEquals(
+                new OrderLine(new Product("Tool Chest", new BigDecimal("75.43")), 1),
+                order.lines().get(2)
+            );
+        }
+
+        @Test
+        public void testChangesToSourceListDoNotChangeOrderList() {
+            assertEquals(3, input.size());
+            assertEquals(3, order.lines().size());
+
+            OrderLine anotherOrderLine = new OrderLine(
+                new Product("Tool Chest", new BigDecimal("34.45")), 1
+            );
+
+            // Updating the original list backing the lines field in the Order object does not
+            // change the content of the list in the Order object.  copyOf returns an
+            // unmodifiable list which is used to initialize the lines field in the Order object.
+            input.add(anotherOrderLine);
+            assertEquals(4, input.size());
+            assertEquals(3, order.lines().size());
+
+            // Clearing the original list does not update the lines field of the Order object.
+            input.clear();
+            assertEquals(0, input.size());
+            assertEquals(3, order.lines().size());
+            assertEquals(orderLines, order.lines());
+            // Cannot clear the lines in the Order object.
+            assertThrows(UnsupportedOperationException.class, () -> order.lines().clear());
+            // Equal Orders match by content.
+            assertEquals(new Order("AGU123", orderLines), order);
+            // Equal Orders have matching hash codes.
+            assertEquals(new Order("AGU123", orderLines).hashCode(), order.hashCode());
         }
     }
 }
