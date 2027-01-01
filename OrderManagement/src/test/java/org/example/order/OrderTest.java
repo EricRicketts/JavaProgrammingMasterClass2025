@@ -122,47 +122,9 @@ class OrderTest {
         public void testVerifyOrderListContent() {
             assertEquals(3, input.size());
             assertEquals(3, order.lines().size());
-            assertEquals(
-                new OrderLine(new Product("Book", new BigDecimal("10.00")), 2),
-                order.lines().getFirst()
-            );
-            assertEquals(
-                new OrderLine(new Product("Star Wars Legos", new BigDecimal("21.50")), 3),
-                order.lines().get(1)
-            );
-            assertEquals(
-                new OrderLine(new Product("Tool Chest", new BigDecimal("75.43")), 1),
-                order.lines().get(2)
-            );
-        }
-
-        @Test
-        public void testChangesToSourceListDoNotChangeOrderList() {
-            assertEquals(3, input.size());
-            assertEquals(3, order.lines().size());
-
-            OrderLine anotherOrderLine = new OrderLine(
-                new Product("Tool Chest", new BigDecimal("34.45")), 1
-            );
-
-            // Updating the original list backing the lines field in the Order object does not
-            // change the content of the list in the Order object.  copyOf returns an
-            // unmodifiable list which is used to initialize the lines field in the Order object.
-            input.add(anotherOrderLine);
-            assertEquals(4, input.size());
-            assertEquals(3, order.lines().size());
-
-            // Clearing the original list does not update the lines field of the Order object.
-            input.clear();
-            assertEquals(0, input.size());
-            assertEquals(3, order.lines().size());
-            assertEquals(orderLines, order.lines());
-            // Cannot clear the lines in the Order object.
-            assertThrows(UnsupportedOperationException.class, () -> order.lines().clear());
-            // Equal Orders match by content.
-            assertEquals(new Order("AGU123", orderLines), order);
-            // Equal Orders have matching hash codes.
-            assertEquals(new Order("AGU123", orderLines).hashCode(), order.hashCode());
+            assertEquals(firstOrderLine, order.lines().getFirst());
+            assertEquals(secondOrderLine, order.lines().get(1));
+            assertEquals(thirdOrderLine, order.lines().get(2));
         }
     }
 
@@ -206,6 +168,12 @@ class OrderTest {
             assertEquals(0, input.size());
             assertEquals(3, order.lines().size());
             assertEquals(orderLines, order.lines());
+        }
+
+        @Test
+        public void testChangingTheContentsOfTheOriginalListDoesNotChangeTheOrderList() {
+            input.set(0, newOrderLine);
+            assertNotEquals(newOrderLine, order.lines().getFirst());
         }
     }
 
