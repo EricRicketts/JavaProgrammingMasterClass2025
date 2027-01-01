@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class OrderTest {
 
     private List<OrderLine> orderLines, input;
-    private OrderLine firstOrderLine, secondOrderLine, thirdOrderLine;
+    private OrderLine firstOrderLine, secondOrderLine, thirdOrderLine, newOrderLine;
     private Order order;
 
     @BeforeEach
@@ -31,6 +31,9 @@ class OrderTest {
             new OrderLine(
                 new Product("Tool Chest", new BigDecimal("75.43")),
                 1);
+        newOrderLine = new OrderLine(
+            new Product("T-Shirt", new BigDecimal("10.56")),
+            3);
         input = new ArrayList<>(List.of(firstOrderLine, secondOrderLine, thirdOrderLine));
         orderLines = List.of(firstOrderLine, secondOrderLine, thirdOrderLine);
         order = new Order("AGU123", input);
@@ -112,8 +115,8 @@ class OrderTest {
     }
 
     @Nested
-    @DisplayName("test order list is immutable")
-    class TestOrderListIsImmutable {
+    @DisplayName("test contents of Order lines")
+    class TestContentsOfOrderLinesField {
 
         @Test
         public void testVerifyOrderListContent() {
@@ -161,6 +164,11 @@ class OrderTest {
             // Equal Orders have matching hash codes.
             assertEquals(new Order("AGU123", orderLines).hashCode(), order.hashCode());
         }
+    }
+
+    @Nested
+    @DisplayName("test changes to original list do not change Order list")
+    class TestChangesToOriginalListDoNotChangeOrderList {
 
         @Test
         public void testAddingAnElementToTheOriginalListDoesNotChangeTheOrderList() {
@@ -190,6 +198,47 @@ class OrderTest {
             // unmodifiable list which is used to initialize the lines field in the Order object.
             assertEquals(2, input.size());
             assertEquals(3, order.lines().size());
+        }
+
+        @Test
+        public void testClearingTheOriginalListDoesNotChangeTheOrderList() {
+            input.clear();
+            assertEquals(0, input.size());
+            assertEquals(3, order.lines().size());
+            assertEquals(orderLines, order.lines());
+        }
+    }
+
+    @Nested
+    @DisplayName("test list equality and Order list alterations")
+    class TestListEqualityAndOrderListAlterations {
+
+        @Test
+        public void testListEqualityIsByListContent() {
+            // Equal Orders match by content.
+            assertEquals(new Order("AGU123", orderLines), order);
+            // Equal Orders have matching hash codes.
+            assertEquals(new Order("AGU123", orderLines).hashCode(), order.hashCode());
+        }
+
+        @Test
+        public void testCannotClearOrderList() {
+            assertThrows(UnsupportedOperationException.class, () -> order.lines().clear());
+        }
+
+        @Test
+        public void testCannotAddAnElementToOrderList() {
+            assertThrows(UnsupportedOperationException.class, () -> order.lines().add(newOrderLine));
+        }
+
+        @Test
+        public void testCannotRemoveAnElementFromOrderList() {
+            assertThrows(UnsupportedOperationException.class, () -> order.lines().remove(0));
+        }
+
+        @Test
+        public void testCannotAlterAnElementFromOrderList() {
+            assertThrows(UnsupportedOperationException.class, () -> order.lines().set(0, newOrderLine));
         }
     }
 }
