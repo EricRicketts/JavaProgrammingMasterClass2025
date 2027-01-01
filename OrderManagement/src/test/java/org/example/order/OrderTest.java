@@ -93,4 +93,20 @@ class OrderTest {
             assertNull(exception.getMessage());
         }
     }
+
+    @Nested
+    @DisplayName("test Order getters")
+    class TestOrderGetters {
+
+        @Test
+        public void testOrderIdGetter() {
+            assertEquals("AGU123", order.id());
+        }
+
+        @Test
+        public void testOrderLinesGetter() {
+            List<OrderLine> expectedLines = List.of(firstOrderLine, secondOrderLine, thirdOrderLine);
+            assertEquals(expectedLines, order.lines());
+        }
+    }
 }
