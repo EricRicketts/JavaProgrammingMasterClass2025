@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +30,7 @@ class OrderTest {
                 3);
         thirdOrderLine =
             new OrderLine(
-                new Product("Tool Chest", new BigDecimal("75.43")),
+                new Product("Tool Chest", new BigDecimal("75.42")),
                 1);
         newOrderLine = new OrderLine(
             new Product("T-Shirt", new BigDecimal("10.56")),
@@ -207,6 +208,34 @@ class OrderTest {
         @Test
         public void testCannotAlterAnElementFromOrderList() {
             assertThrows(UnsupportedOperationException.class, () -> order.lines().set(0, newOrderLine));
+        }
+    }
+
+    @Nested
+    @DisplayName("test the Order total method")
+    class TestOrderTotal {
+
+        @Test
+        public void testCannotHaveNullPricingStrategy() {
+            assertThrows(NullPointerException.class, () -> order.total(null));
+        }
+
+        @Test
+        public void testStandardPricingStrategy() {
+            assertEquals(new BigDecimal("159.92"), order.total(new StandardPricing()));
+        }
+
+        @Test
+        public void testCustomPricingStrategy() {
+            assertEquals(
+                new BigDecimal("79.96"),
+                order.total(
+                    lines -> new StandardPricing()
+                        .total(lines)
+                        .multiply(new BigDecimal("0.50"))
+                        .setScale(2, RoundingMode.HALF_UP)
+                    )
+                );
         }
     }
 }
