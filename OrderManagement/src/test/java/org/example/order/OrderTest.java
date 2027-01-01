@@ -125,7 +125,7 @@ class OrderTest {
             assertEquals(3, order.lines().size());
             assertEquals(firstOrderLine, order.lines().getFirst());
             assertEquals(secondOrderLine, order.lines().get(1));
-            assertEquals(thirdOrderLine, order.lines().get(2));
+            assertEquals(thirdOrderLine, order.lines().getLast());
         }
     }
 
